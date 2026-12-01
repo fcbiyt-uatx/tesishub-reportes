@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reporte Sprint 11 — TesisHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f8fa;
+      --content: #f0f3f6;
+      --card: #ffffff;
+      --border: #d0d7de;
+      --foreground: #1f2328;
+      --muted-foreground: #656d76;
+      --code-foreground: #0550ae;
+      --primary: #1f883d;
+      --primary-foreground: #ffffff;
+      --accent: #0969da;
+      --link: #0969da;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --chart-1: #0969da;
+      --chart-2: #1f883d;
+      --chart-3: #8250df;
+      --chart-4: #bf3989;
+      --chart-5: #0e7490;
+    }
+    html.dark {
+      --background: #0d1117;
+      --content: #161b22;
+      --card: #161b22;
+      --border: #30363d;
+      --foreground: #e6edf3;
+      --muted-foreground: #8b949e;
+      --code-foreground: #79c0ff;
+      --primary: #238636;
+      --primary-foreground: #ffffff;
+      --accent: #58a6ff;
+      --link: #58a6ff;
+      --success: #3fb950;
+      --warning: #d29922;
+      --error: #f85149;
+      --chart-1: #58a6ff;
+      --chart-2: #3fb950;
+      --chart-3: #a371f7;
+      --chart-4: #f778ba;
+      --chart-5: #39c5cf;
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif; }
+    .filter-pill[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .filter-pill[aria-pressed="false"] { background: var(--content); color: var(--muted-foreground); border-color: var(--border); }
+  </style>
+  <script>
+    (function initTheme() {
+      const saved = localStorage.getItem('tesishub-reports-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('tesishub-reports-theme', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = isDark ? '☀️ Modo claro' : '🌙 Modo oscuro';
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('theme-toggle');
+      if (btn) btn.textContent = document.documentElement.classList.contains('dark') ? '☀️ Modo claro' : '🌙 Modo oscuro';
+    });
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-2">
+      <div class="flex items-center gap-2">
+        <a href="./index.html" class="text-[var(--link)] hover:underline font-medium">← Volver al Panel Histórico (Sprints 2–11)</a>
+        <span class="text-[var(--muted-foreground)]">·</span>
+        <span class="font-semibold text-[var(--foreground)]">Detalle Sprint 11</span>
+        <span class="text-[var(--muted-foreground)]">·</span>
+        <a href="./sprint-10.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 10</a>
+        <span class="text-[var(--muted-foreground)]">·</span>
+        <a href="./sprint-9.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 9</a>
+      </div>
+      <button id="theme-toggle" type="button" onclick="toggleTheme()" class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer">🌙 Modo oscuro</button>
+    </div>
+
+    <header class="space-y-2 pb-4 border-b border-[var(--border)]">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]">Jira Sprint ID 143</span>
+        <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">8 / 8 Historias · 36 / 36 SP</span>
+        <span class="text-[var(--muted-foreground)]">26 nov – 1 dic 2026</span>
+      </div>
+      <h1 class="text-2xl font-bold tracking-tight">Reporte Sprint 11 — Hilos en Línea, Hoja Ancha, Identidad Institucional y Portada</h1>
+      <p class="text-sm text-[var(--muted-foreground)]">
+        Formulario estilo GitHub con categoría «General» por defecto, hilos de comentarios en línea debajo del bloque, barra plana a todo el ancho, sección Documento al 100 % con botón «Hoja», identidad institucional multi-universidad con saneamiento SVG y portada de bienvenida con botón oficial de Microsoft.
+      </p>
+    </header>
+
+    <!-- KPIs -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">Historias / Story Points</div>
+        <div class="text-2xl font-bold tabular-nums">8 / 8 <span class="text-sm font-normal text-[var(--success)]">36 SP</span></div>
+        <p class="text-xs text-[var(--muted-foreground)]">2 PRs Backend (#46–#47) + 8 PRs Frontend (#57–#59, #62–#66).</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">Suite de Pruebas al Cierre</div>
+        <div class="text-2xl font-bold tabular-nums">4,035 <span class="text-xs font-mono text-[var(--success)]">+293</span></div>
+        <p class="text-xs text-[var(--muted-foreground)]">1,728 Back · 1,858 Jest · 348 E2E · 93 MDX · 8 Infra.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">Bundle Inicial (Presupuesto ≤ 750 kB)</div>
+        <div class="text-2xl font-bold tabular-nums">743.75 kB <span class="text-xs font-mono text-[var(--success)]">-5.37</span></div>
+        <p class="text-xs text-[var(--muted-foreground)]">Bajó de 749.12 kB (S10) con lazy-loading de Administración → Identidad.</p>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">Bloqueantes Pre-Merge</div>
+        <div class="text-2xl font-bold tabular-nums">1 <span class="text-sm font-normal text-[var(--muted-foreground)]">atrapado</span></div>
+        <p class="text-xs text-[var(--muted-foreground)]">1 🔴 empírico (CSP <code>img-src</code> en nginx) · 1.10 rondas/PR.</p>
+      </div>
+    </section>
+
+    <!-- Charts: Bundle Evolution + Coverage -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-semibold">Presupuesto del Bundle Inicial en Sprint 11 (≤ 750 kB)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Control por hito (<code>npx ng build</code>); <code>HUB-137</code> redujo <code>-6.07 kB</code> mediante carga diferida.</p>
+        </div>
+        <div id="bundle-chart"></div>
+      </section>
+
+      <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+        <div>
+          <h2 class="text-base font-semibold">Cobertura Final de Pruebas (Gate ≥ 80%)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">JaCoCo en <code>tesishub-backend</code> (<code>3e63b56</code>) y Jest en <code>tesishub-frontend</code> (<code>211c782</code>).</p>
+        </div>
+        <div id="coverage-chart"></div>
+      </section>
+    </div>
+
+    <!-- Empirical catches -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+      <h2 class="text-base font-semibold">Hallazgo Empírico Interceptado antes del Merge (Maker–Checker)</h2>
+      <div class="grid grid-cols-1 gap-3 text-xs">
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+          <div class="font-semibold text-[var(--error)]">🔴 HUB-137 (R1→R2) · CSP <code>img-src</code> en <code>nginx.conf:30</code> bloqueaba el logotipo institucional</div>
+          <p class="text-[var(--muted-foreground)]">
+            <code>img-src 'self' data: blob:</code> impedía cargar el logotipo servido desde el origen del backend (<code>http://localhost:8080/api/v1/institution/logo?v=…</code>) detrás de nginx (<code>naturalWidth === 0</code>). Reproducido en Playwright con la cabecera real de <code>nginx.conf</code>, corregido añadiendo <code>http://localhost:8080</code> a <code>img-src</code> (sin comodines <code>*</code>/<code>http:</code>) y blindado con pruebas de regresión en Jest (<code>nginx-csp.spec.ts</code>) y Playwright (<code>e2e/nginx-csp.spec.ts</code>).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational note -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <strong class="text-[var(--foreground)]">Nota operativa:</strong> GitHub Actions sigue sin iniciar jobs por límite de gasto de la cuenta; todas las historias se validaron localmente (<code>./mvnw verify</code> en Backend y gates + Playwright E2E en Frontend) tanto en Maker como en Checker. También se fusionaron 2 PRs de mantenimiento Impeccable (<a href="https://github.com/fcbiyt-uatx/tesishub-frontend/pull/60" class="text-[var(--link)] hover:underline">#60</a> y <a href="https://github.com/fcbiyt-uatx/tesishub-frontend/pull/61" class="text-[var(--link)] hover:underline">#61</a>).
+      </div>
+      <span class="font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">Esfuerzo: medium</span>
+    </section>
+
+    <!-- Filterable Stories Table -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-semibold">Entregables del Sprint 11 (8 Historias · 36 SP)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Filtra por alcance técnico.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs" id="story-filters">
+          <button type="button" class="filter-pill px-2.5 py-1 rounded-md border cursor-pointer" aria-pressed="true" data-filter="all">Todas (8)</button>
+          <button type="button" class="filter-pill px-2.5 py-1 rounded-md border cursor-pointer" aria-pressed="false" data-filter="Full-stack">Full-stack (2)</button>
+          <button type="button" class="filter-pill px-2.5 py-1 rounded-md border cursor-pointer" aria-pressed="false" data-filter="Frontend">Frontend (6)</button>
+        </div>
+      </div>
+      <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const stories = [
+      { key: 'HUB-133', area: 'Full-stack', sp: 5, pr: 'Back #46 (b20310a) · Front #57 (4131261)', rounds: '1 ronda c/u', desc: 'Formulario estilo GitHub (pestañas + barra en encabezado), categoría general (V18) por defecto y badge oculto.' },
+      { key: 'HUB-134', area: 'Frontend', sp: 8, pr: 'Front #58 (c299294)', rounds: '1 ronda', desc: 'Hilos de comentarios en línea debajo del bloque con «+» al margen (reemplazan margen flotante y modales).' },
+      { key: 'HUB-139', area: 'Frontend', sp: 3, pr: 'Front #59 (22a8714)', rounds: '1 ronda', desc: 'Pantalla de inicio como portada de tesis con índice de 4 capítulos, pila 3D de versiones y acceso Microsoft.' },
+      { key: 'HUB-136', area: 'Frontend', sp: 3, pr: 'Front #62 (6cbf83f)', rounds: '1 ronda', desc: 'Barra superior plana de borde a borde, contenedor --panel en Resumen/Versiones y lista de versiones con separadores.' },
+      { key: 'HUB-135', area: 'Frontend', sp: 5, pr: 'Front #63 (de36d78)', rounds: '1 ronda', desc: 'Sección Documento al 100 %, botón «Hoja» por sesión, preferencia sheetWidth e índice clamp(264px, 15cqw, 380px).' },
+      { key: 'HUB-137', area: 'Full-stack', sp: 8, pr: 'Back #47 (3e63b56) · Front #64 (72c1769)', rounds: '1 / 2 rondas', desc: 'Identidad institucional (V19, saneamiento SVG, ETag/nosniff, IdentityService, marca en barra, Admin con vista previa y fix CSP nginx).' },
+      { key: 'HUB-138', area: 'Frontend', sp: 3, pr: 'Front #65 (6fbf02d)', rounds: '1 ronda', desc: 'Identidad institucional dinámica, botón oficial de Microsoft (app-microsoft-sign-in-button) y enlace de soporte condicional.' },
+      { key: 'HUB-140', area: 'Frontend', sp: 1, pr: 'Front #66 (211c782)', rounds: '1 ronda', desc: 'Fix desborde del panel «Revisión» (fecha debajo de «Aprobó …») y tope de ancho --thread-max: 50rem en hilos.' }
+    ];
+
+    function renderStories(filter = 'all') {
+      const list = filter === 'all' ? stories : stories.filter(s => s.area === filter);
+      document.getElementById('stories-grid').innerHTML = list.map(st => `
+        <div class="p-3.5 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono font-bold px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${st.key}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${st.area}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">${st.sp} SP</span>
+            </div>
+            <span class="font-mono text-[var(--success)]">${st.rounds}</span>
+          </div>
+          <p class="text-[var(--foreground)] leading-relaxed">${st.desc}</p>
+          <div class="font-mono text-[var(--muted-foreground)]">${st.pr}</div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('#story-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#story-filters button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderStories(btn.dataset.filter);
+      });
+    });
+
+    function drawBundleChart() {
+      const points = [
+        { label: 'Sprint 10', kb: 749.12 },
+        { label: 'HUB-133', kb: 749.15 },
+        { label: 'HUB-136', kb: 749.64 },
+        { label: 'HUB-135', kb: 749.64 },
+        { label: 'HUB-137', kb: 743.57 },
+        { label: 'HUB-138', kb: 743.73 },
+        { label: 'HUB-140', kb: 743.75 }
+      ];
+      const w = 520, h = 215, padL = 78, padR = 54, padT = 14, padB = 26;
+      const cw = w - padL - padR, rowH = 25, minKB = 740, maxKB = 751;
+      const xOf = v => padL + ((v - minKB) / (maxKB - minKB)) * cw;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Evolución del bundle inicial en Sprint 11">`;
+      [742, 746, 750].forEach(t => {
+        const x = xOf(t), isLimit = t === 750;
+        svg += `<line x1="${x}" y1="${padT - 4}" x2="${x}" y2="${h - padB}" stroke="${isLimit ? 'var(--error)' : 'var(--border)'}" stroke-width="${isLimit ? 1.5 : 1}" ${isLimit ? 'stroke-dasharray="4 3"' : ''} />`;
+        svg += `<text x="${x}" y="${h - 6}" text-anchor="middle" fill="${isLimit ? 'var(--error)' : 'var(--muted-foreground)'}" font-size="10.5" font-weight="${isLimit ? '700' : '400'}">${t} kB${isLimit ? ' máx' : ''}</text>`;
+      });
+      points.forEach((p, i) => {
+        const y = padT + i * rowH + 3, bw = Math.max(4, xOf(p.kb) - padL);
+        svg += `<text x="${padL - 8}" y="${y + 12}" text-anchor="end" fill="var(--foreground)" font-size="11" font-family="monospace">${p.label}</text>`;
+        svg += `<rect x="${padL}" y="${y}" width="${cw}" height="15" rx="3" fill="var(--content)" />`;
+        svg += `<rect x="${padL}" y="${y}" width="${bw}" height="15" rx="3" fill="${i === 0 ? 'var(--chart-1)' : 'var(--chart-2)'}" />`;
+        svg += `<text x="${padL + bw + 5}" y="${y + 11.5}" fill="var(--foreground)" font-size="10.5" font-weight="600" font-family="monospace">${p.kb.toFixed(2)} kB</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('bundle-chart').innerHTML = svg;
+    }
+
+    function drawCoverage() {
+      const bars = [
+        { label: 'Backend · Líneas (JaCoCo)', value: 97.34, color: 'var(--chart-1)' },
+        { label: 'Backend · Ramas (JaCoCo)', value: 90.31, color: 'var(--chart-1)' },
+        { label: 'Frontend · Funciones (Jest)', value: 97.02, color: 'var(--chart-2)' },
+        { label: 'Frontend · Líneas (Jest)', value: 96.86, color: 'var(--chart-2)' },
+        { label: 'Frontend · Sentencias (Jest)', value: 96.48, color: 'var(--chart-2)' },
+        { label: 'Frontend · Ramas (Jest)', value: 85.55, color: 'var(--chart-3)' }
+      ];
+      const rowH = 34, padL = 195, padR = 54, padT = 10, padB = 24;
+      const w = 520, h = padT + bars.length * rowH + padB, cw = w - padL - padR;
+      const xOf = v => padL + (v / 100) * cw;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Cobertura Sprint 11">`;
+      [0, 50, 80, 100].forEach(t => {
+        const x = xOf(t), isGoal = t === 80;
+        svg += `<line x1="${x}" y1="${padT - 4}" x2="${x}" y2="${h - padB}" stroke="${isGoal ? 'var(--warning)' : 'var(--border)'}" stroke-width="${isGoal ? 1.5 : 1}" ${isGoal ? 'stroke-dasharray="4 3"' : ''} />`;
+        svg += `<text x="${x}" y="${h - 6}" text-anchor="middle" fill="${isGoal ? 'var(--warning)' : 'var(--muted-foreground)'}" font-size="11" font-weight="${isGoal ? '700' : '400'}">${t}%</text>`;
+      });
+      bars.forEach((d, i) => {
+        const y = padT + i * rowH + 6, bw = (d.value / 100) * cw;
+        svg += `<text x="${padL - 10}" y="${y + 13}" text-anchor="end" fill="var(--foreground)" font-size="11.5">${d.label}</text>`;
+        svg += `<rect x="${padL}" y="${y}" width="${cw}" height="16" rx="4" fill="var(--content)" />`;
+        svg += `<rect x="${padL}" y="${y}" width="${bw}" height="16" rx="4" fill="${d.color}" />`;
+        svg += `<text x="${padL + bw + 6}" y="${y + 12}" fill="var(--foreground)" font-size="11" font-weight="600" font-family="monospace">${d.value.toFixed(2)}%</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('coverage-chart').innerHTML = svg;
+    }
+
+    renderStories();
+    drawBundleChart();
+    drawCoverage();
+  </script>
+</body>
+</html>
