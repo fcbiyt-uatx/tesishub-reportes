@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Histórico de Sprints (2–10) — TesisHub</title>
+  <title>Panel Histórico de Sprints (2–11) — TesisHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -103,7 +103,7 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-2">
-      <div class="flex items-center gap-2"><span class="font-semibold text-[var(--foreground)]">Panel Histórico (Sprints 2–10)</span><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-10.html" class="text-[var(--link)] hover:underline font-medium">Ver Reporte Detallado Sprint 10 →</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-9.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 9</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-8.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 8</a></div>
+      <div class="flex items-center gap-2"><span class="font-semibold text-[var(--foreground)]">Panel Histórico (Sprints 2–11)</span><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-11.html" class="text-[var(--link)] hover:underline font-medium">Ver Reporte Detallado Sprint 11 →</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-10.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 10</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-9.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 9</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-8.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 8</a></div>
       <button id="theme-toggle" type="button" onclick="toggleTheme()" class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer">🌙 Modo oscuro</button>
     </div>
     <!-- Header -->
@@ -112,10 +112,10 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]">TesisHub · Módulo 1</span>
-            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">73 / 73 Historias Completadas</span>
-            <span class="text-[var(--muted-foreground)]">9 Sprints Documentados (Nov 2026)</span>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">81 / 81 Historias Completadas</span>
+            <span class="text-[var(--muted-foreground)]">10 Sprints Documentados (Nov – Dic 2026)</span>
           </div>
-          <h1 class="text-2xl font-bold tracking-tight">Panel Histórico de Sprints (2 – 10)</h1>
+          <h1 class="text-2xl font-bold tracking-tight">Panel Histórico de Sprints (2 – 11)</h1>
           <p class="text-sm text-[var(--muted-foreground)]">
             Explora la evolución acumulada del proyecto o selecciona cualquier sprint individual para revisar sus entregables, cobertura y hallazgos Maker–Checker.
           </p>
@@ -565,6 +565,51 @@
           { key: 'HUB-131', sp: 3, area: 'Frontend', pr: 'Front #55 (2f5ed4c)', rounds: '1 ronda', desc: 'Markdown limitado en tarjetas con lista blanca cerrada vía @defer (+0.00 kB inicial).' },
           { key: 'HUB-132', sp: 5, area: 'Frontend', pr: 'Front #56 (664d118)', rounds: '1 ronda', desc: 'Editor compartido app-comment-form con barra de formato, atajos y vista previa @defer.' }
         ]
+      },
+      {
+        id: 's11',
+        shortLabel: 'Sprint 11',
+        title: 'Sprint 11 — Hilos en Línea, Hoja Ancha, Identidad Institucional y Portada',
+        jiraId: 'ID 143',
+        date: '26 nov – 1 dic 2026',
+        sp: 36,
+        storiesDone: 8,
+        storiesTotal: 8,
+        prsCount: 10,
+        avgRounds: '1.10 rondas/PR',
+        repos: ['tesishub-backend', 'tesishub-frontend'],
+        summary: 'Formulario estilo GitHub con categoría «General» por defecto (V18), hilos en línea debajo del bloque con «+» al margen, barra superior plana a todo el ancho, Documento al 100 % con botón «Hoja» y sheetWidth, identidad institucional multi-universidad (V19 + saneamiento SVG + Admin) y portada de inicio de sesión con botón oficial de Microsoft (bundle 743.75 kB ≤ 750 kB).',
+        metrics: {
+          backTests: 1728,
+          frontJest: 1858,
+          frontPlaywright: 348,
+          mdxValidador: 93,
+          infraE2e: 8,
+          backCoverage: '97.34% líneas / 90.31% ramas',
+          frontCoverage: '96.48% stmts / 85.55% branches',
+          bugsCaught: 1,
+          bundleNote: '743.75 kB inicial (≤ 750 kB; -5.37 kB vs S10 por lazy-loading)'
+        },
+        highlights: [
+          'Formulario estilo GitHub y categoría general por defecto en backend (V18) y frontend (HUB-133).',
+          'Hilos en línea debajo del bloque con «+» al margen y tope --thread-max: 50rem (HUB-134, HUB-140).',
+          'Barra superior plana edge-to-edge, contenedor --panel y lista de versiones con separadores (HUB-136).',
+          'Sección Documento al 100 % con botón «Hoja», sheetWidth en Apariencia e índice adaptable (HUB-135).',
+          'Identidad institucional configurable (V19, ETag/nosniff/CSP, saneamiento SVG, Admin lazy-loaded) y portada de tesis con botón oficial de Microsoft (HUB-137, HUB-139, HUB-138).'
+        ],
+        catches: [
+          '🔴 HUB-137 Frontend (R1→R2): img-src en nginx.conf:30 bloqueaba el logotipo servido desde http://localhost:8080; reproducido en Playwright y corregido con pruebas de regresión Jest/Playwright.'
+        ],
+        stories: [
+          { key: 'HUB-133', sp: 5, area: 'Full-stack', pr: 'Back #46 (b20310a) · Front #57 (4131261)', rounds: '1 ronda c/u', desc: 'Formulario estilo GitHub, categoría general (V18) por defecto y badge oculto.' },
+          { key: 'HUB-134', sp: 8, area: 'Frontend', pr: 'Front #58 (c299294)', rounds: '1 ronda', desc: 'Hilos de comentarios en línea debajo del bloque con «+» al margen (sin modal ni columna flotante).' },
+          { key: 'HUB-139', sp: 3, area: 'Frontend', pr: 'Front #59 (22a8714)', rounds: '1 ronda', desc: 'Portada de tesis en inicio con índice de 4 capítulos, pila 3D de versiones y acceso Microsoft.' },
+          { key: 'HUB-136', sp: 3, area: 'Frontend', pr: 'Front #62 (6cbf83f)', rounds: '1 ronda', desc: 'Barra superior plana a todo el ancho, contenedor --panel y lista de versiones con separadores.' },
+          { key: 'HUB-135', sp: 5, area: 'Frontend', pr: 'Front #63 (de36d78)', rounds: '1 ronda', desc: 'Sección Documento al 100 %, botón «Hoja», preferencia sheetWidth e índice adaptable.' },
+          { key: 'HUB-137', sp: 8, area: 'Full-stack', pr: 'Back #47 (3e63b56) · Front #64 (72c1769)', rounds: '1 / 2 rondas', desc: 'Identidad institucional (V19, saneamiento SVG, IdentityService, Admin con vista previa y fix CSP).' },
+          { key: 'HUB-138', sp: 3, area: 'Frontend', pr: 'Front #65 (6fbf02d)', rounds: '1 ronda', desc: 'Identidad institucional dinámica, botón oficial de Microsoft y enlace de soporte condicional.' },
+          { key: 'HUB-140', sp: 1, area: 'Frontend', pr: 'Front #66 (211c782)', rounds: '1 ronda', desc: 'Fix desborde en panel «Revisión» (fecha bajo «Aprobó …») y tope --thread-max: 50rem.' }
+        ]
       }
     ];
 
@@ -573,7 +618,7 @@
     function renderNav() {
       const nav = document.getElementById('sprint-nav');
       const items = [
-        { id: 'global', label: 'Vista Global (Sprints 2–10)' },
+        { id: 'global', label: 'Vista Global (Sprints 2–11)' },
         { id: 'orchestration', label: 'Configuración de Orquestación' },
         ...sprints.map(s => ({ id: s.id, label: s.shortLabel }))
       ];
@@ -606,7 +651,7 @@
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Historias Finalizadas</div>
             <div class="text-2xl font-bold tabular-nums">${totalStories} / ${totalStories} <span class="text-xs font-mono text-[var(--success)]">100%</span></div>
-            <p class="text-xs text-[var(--muted-foreground)]">${totalSpKnown} SP registrados entre Sprints 4 y 10 (S2–S3 sin SP en reporte).</p>
+            <p class="text-xs text-[var(--muted-foreground)]">${totalSpKnown} SP registrados entre Sprints 4 y 11 (S2–S3 sin SP en reporte).</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Pull Requests Auditados</div>
@@ -615,8 +660,8 @@
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Crecimiento Suite de Pruebas</div>
-            <div class="text-2xl font-bold tabular-nums">204 → 3,742</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Multiplicado ×18.3 entre Sprint 2 y Sprint 10 con 0 fallos.</p>
+            <div class="text-2xl font-bold tabular-nums">204 → 4,035</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Multiplicado ×19.8 entre Sprint 2 y Sprint 11 con 0 fallos.</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Bloqueantes Atrapados</div>
@@ -630,7 +675,7 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h2 class="text-base font-semibold">Crecimiento Acumulado de Pruebas (Sprints 2–10)</h2>
+                <h2 class="text-base font-semibold">Crecimiento Acumulado de Pruebas (Sprints 2–11)</h2>
                 <p class="text-xs text-[var(--muted-foreground)]">Evolución de tests en Backend (Surefire+Failsafe), Frontend Jest y Playwright/Validador.</p>
               </div>
               <div class="flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)]">
@@ -695,12 +740,12 @@
       const container = document.getElementById('global-tests-chart');
       const w = 520, h = 240, padL = 44, padR = 16, padT = 18, padB = 34;
       const chartW = w - padL - padR, chartH = h - padT - padB;
-      const maxVal = 4000;
-      const barW = 28;
+      const maxVal = 4400;
+      const barW = 24;
       const step = chartW / sprints.length;
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Crecimiento acumulado de pruebas por sprint">`;
-      [0, 1000, 2000, 3000, 4000].forEach(t => {
+      [0, 1100, 2200, 3300, 4400].forEach(t => {
         const y = padT + chartH - (t / maxVal) * chartH;
         svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
         svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-family="monospace">${t}</text>`;
@@ -741,7 +786,7 @@
       const chartW = w - padL - padR, chartH = h - padT - padB;
       const maxVal = 24;
       const step = chartW / sprints.length;
-      const bw = 14;
+      const bw = 12;
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Historias completadas y bloqueantes atrapados por sprint">`;
       [0, 6, 12, 18, 24].forEach(t => {
@@ -925,6 +970,11 @@
           span: 'Sprint 10',
           badge: 'Esfuerzo Medium + Verificación Local',
           detail: '7 historias (31 SP) con esfuerzo medium unificado (Claude Code CLI Opus + failover a Swarm Argon), @defer para mantener el bundle en 749.12 kB y verificación E2E local en Maker y Checker ante el límite de gasto en GitHub Actions.'
+        },
+        {
+          span: 'Sprint 11',
+          badge: 'Failover 3 Niveles + 4,035 Tests',
+          detail: '8 historias (36 SP) en Backend y Frontend con failover transparente Claude Code CLI Opus → Swarm Sonnet 5.5 → Swarm Argon (esfuerzo medium), bundle reducido a 743.75 kB y verificación E2E local completa en ambos worktrees.'
         }
       ];
 
@@ -1023,7 +1073,7 @@
         <!-- Evolution across Sprints -->
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div>
-            <h2 class="text-base font-semibold">Evolución de la Orquestación (Sprints 2 – 10)</h2>
+            <h2 class="text-base font-semibold">Evolución de la Orquestación (Sprints 2 – 11)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Cómo evolucionó el pipeline autónomo desde el experimento inicial hasta el failover completo en Swarm UI.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
