@@ -1142,7 +1142,7 @@
             <span class="tag tag-indigo">1. Carga y Validación</span>
             <h3 style="margin-top:10px;">Iteración <code>.zip</code> / <code>.tex</code></h3>
             <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;">
-              El autor crea un Espacio de Trabajo y abre una Propuesta de Cambio. El Módulo 1 valida seguridad e integridad (<code>RV-01..08</code>).
+              El autor crea un Espacio de Trabajo y abre una Propuesta de Cambio. El Módulo 1 valida formato, tamaño y seguridad anti-zip-bomb.
             </p>
           </div>
           <div class="panel panel-accent-cyan">
@@ -1305,7 +1305,7 @@
         <div class="panel panel-accent-cyan" id="fsm-detail" style="padding:16px 20px;">
           <h3 id="fsm-title" class="text-cyan">Estado: ABIERTA</h3>
           <p id="fsm-desc" style="color:var(--text-secondary); margin-top:8px;">
-            El autor crea la Propuesta de Cambio dentro de su Espacio de Trabajo y sube la primera iteración (<code>.zip</code> o <code>.tex</code> validado contra <code>RV-01..08</code>). Se crea la rama aislada en el Módulo 2.
+            El autor crea la Propuesta de Cambio dentro de su Espacio de Trabajo y sube la primera iteración (<code>.zip</code> o <code>.tex</code> validado en formato, tamaño y seguridad). Se crea la rama aislada en el Módulo 2.
           </p>
           <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;" id="fsm-guards">
             <span class="tag tag-cyan">Rol: Autor Principal</span>
@@ -1950,7 +1950,7 @@
                 <td>Sprints 2–3</td>
                 <td>12 / 13 PRs</td>
                 <td>636 Back · 285 Jest · 41 E2E</td>
-                <td>Base Maker–Checker, CU-01, validador ZIP (<code>RV-01..08</code>), fix <code>ZIP64</code> overflow y <code>CRLF</code></td>
+                <td>Base Maker–Checker, CU-01, validador seguro de ZIP, fix <code>ZIP64</code> overflow y <code>CRLF</code></td>
               </tr>
               <tr>
                 <td>Sprints 4–6</td>
@@ -2195,7 +2195,7 @@
       const fsmData = {
         ABIERTA: {
           title: 'Estado: ABIERTA',
-          desc: 'El autor crea la Propuesta de Cambio dentro de su Espacio de Trabajo y sube la primera iteración (<code>.zip</code> o <code>.tex</code> validado contra <code>RV-01..08</code>). Se crea la rama aislada en el Módulo 2.',
+          desc: 'El autor crea la Propuesta de Cambio dentro de su Espacio de Trabajo y sube la primera iteración (<code>.zip</code> o <code>.tex</code> validado en formato, tamaño y seguridad). Se crea la rama aislada en el Módulo 2.',
           guards: ['Rol: Autor Principal', 'Rollback automático si falla Módulo 2']
         },
         EN_REVISION: {
@@ -2211,7 +2211,7 @@
         APROBADA: {
           title: 'Estado: APROBADA',
           desc: 'El asesor emite un dictamen formal de aprobación. El botón <strong>Fusionar</strong> permanece bloqueado si aún existe algún comentario <code>ACTIVO</code> o si la línea base avanzó (indicador <em>desactualizada</em>).',
-          guards: ['0 comentarios ACTIVO', 'Fast-forward check (RF-08)']
+          guards: ['0 comentarios ACTIVO', 'Fusión fast-forward sin conflictos']
         },
         CONSOLIDADA: {
           title: 'Estado: CONSOLIDADA (Terminal)',
@@ -2355,7 +2355,7 @@
         },
         application: {
           title: 'application (Casos de uso + Validador ZIP)',
-          desc: 'Orquesta transacciones, reglas RV-01..08 para archivos ZIP y coordina los puertos de salida.',
+          desc: 'Orquesta transacciones, validación segura de archivos ZIP (formato, tamaño y anti-zip-bomb) y puertos de salida.',
           tag: 'Application Layer'
         },
         domain: {
