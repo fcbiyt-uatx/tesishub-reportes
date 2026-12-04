@@ -1512,7 +1512,7 @@
     </section>
 
     <!-- SLIDE 8: EJE 2 — GIT WORKTREES & ISOLATION -->
-    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Aislamiento con Git Worktrees y Junctions" data-notes="Tiempo sugerido: 1 min. Explica la ingeniería práctica detrás del entorno: cómo evitar que Maker, Checker y el IDE del humano se pisen los archivos ni degraden el rendimiento de compilación.">
+    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Aislamiento con Git Worktrees" data-notes="Tiempo sugerido: 1 min. Explica la ingeniería práctica detrás del entorno: cómo evitar que Maker, Checker y el IDE del humano se pisen los archivos y por qué los worktrees habilitan paralelismo real entre agentes.">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Aislamiento físico con Git Worktrees</h2>
@@ -1541,14 +1541,14 @@
             </p>
           </div>
         </div>
-        <div class="panel" style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div class="panel panel-accent-cyan" style="margin-top:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
           <div>
-            <h3>Redirección de I/O de compilación (NTFS Junctions)</h3>
-            <p style="color:var(--text-secondary); font-size:0.92rem;">
-              Los directorios pesados (<code>target</code>, <code>.angular</code>, <code>dist</code>, <code>coverage</code>, <code>node_modules</code>) apuntan a <code>C:\DevTargets\...</code>, acelerando compilaciones y aislando cachés.
+            <h3>¿Por qué usar Git Worktrees por agente de IA?</h3>
+            <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:4px;">
+              Permite que múltiples agentes (y el desarrollador) trabajen en paralelo sobre distintas ramas del mismo repositorio sin duplicar el historial Git, evitando conflictos de archivos, cambios no confirmados mezclados y contaminación de contexto entre implementación y auditoría.
             </p>
           </div>
-          <span class="tag tag-amber">Lección: prohibido mvnw clean sobre junctions</span>
+          <span class="tag tag-cyan">Paralelismo real sin colisiones</span>
         </div>
       </div>
     </section>
