@@ -969,7 +969,7 @@
   <canvas id="bg-3d" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="16" aria-valuenow="1">
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="17" aria-valuenow="1">
     <div class="progress-fill" id="progress-fill"></div>
   </div>
 
@@ -984,7 +984,7 @@
     </div>
     <div class="hud-meta">
       <span class="hud-pill" id="section-label">Contexto</span>
-      <span id="slide-counter">01 / 16</span>
+      <span id="slide-counter">01 / 17</span>
     </div>
   </header>
 
@@ -1025,10 +1025,10 @@
           <div class="cube-3d">
             <div class="cube-face face-front">Módulo 1<span>Plataforma</span></div>
             <div class="cube-face face-back">Maker–Checker<span>Claude + Gemini</span></div>
-            <div class="cube-face face-right">Angular 20<span>Spring Boot</span></div>
+            <div class="cube-face face-right">Angular · Tauri<span>Spring Boot</span></div>
             <div class="cube-face face-left">Revisión<span>MDX + IA</span></div>
             <div class="cube-face face-top">On-Premise<span>RNF #1</span></div>
-            <div class="cube-face face-bottom">Docker CI<span>3,742 Tests</span></div>
+            <div class="cube-face face-bottom">Docker CI<span>4,337 Tests</span></div>
           </div>
         </div>
       </div>
@@ -1467,7 +1467,7 @@
               <text x="44" y="242" fill="#f1f5f9" font-family="Bricolage Grotesque, sans-serif" font-size="16" font-weight="700">Maker: Claude Code CLI</text>
               <text x="44" y="262" fill="#c7d2fe" font-family="JetBrains Mono, monospace" font-size="12">modo headless (claude -p) · AGENTS.md</text>
               <rect x="44" y="278" width="310" height="32" rx="7" fill="rgba(15,23,42,0.8)" stroke="#475569"/>
-              <text x="56" y="298" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">Worktree: tesishub-backend/ &amp; frontend/</text>
+              <text x="56" y="298" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">Worktree: back/ · front/ · widget/</text>
               <rect x="44" y="318" width="310" height="32" rx="7" fill="rgba(15,23,42,0.8)" stroke="#475569"/>
               <text x="56" y="338" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="12">CI local: spotless · verify · jest · e2e</text>
               <rect x="44" y="358" width="310" height="32" rx="7" fill="rgba(15,23,42,0.8)" stroke="#818cf8" stroke-opacity="0.5"/>
@@ -1521,7 +1521,7 @@
         <div class="grid-3">
           <div class="panel panel-accent-indigo">
             <span class="tag tag-indigo">Maker</span>
-            <h3 style="margin-top:12px;"><code>tesishub-backend/</code><br/><code>tesishub-frontend/</code></h3>
+            <h3 style="margin-top:12px;"><code>tesishub-backend/</code><br/><code>tesishub-frontend/</code><br/><code>tesishub-widget/</code></h3>
             <p style="color:var(--text-secondary); font-size:0.92rem; margin-top:8px;">
               Espacio exclusivo donde Claude Code crea ramas de feature, aplica formato y ejecuta compilaciones locales.
             </p>
@@ -1614,6 +1614,10 @@
               <div>
                 <span class="tag tag-emerald">tesishub-infra</span>
                 <p class="mono" style="font-size: 0.875rem; color:var(--text-secondary); margin-top:6px;">docker compose -f &lt;file&gt; config --quiet</p>
+              </div>
+              <div>
+                <span class="tag tag-amber">tesishub-widget</span>
+                <p class="mono" style="font-size: 0.875rem; color:var(--text-secondary); margin-top:6px;">cargo test &amp;&amp; npm test</p>
               </div>
             </div>
           </div>
@@ -1910,29 +1914,75 @@
       </div>
     </section>
 
-    <!-- SLIDE 14: AVANCES ACUMULADOS (SPRINTS 2-10) Y HALLAZGOS -->
-    <section class="slide" data-section="Avances" data-title="Métricas Acumuladas (Sprints 2–10)" data-notes="Tiempo sugerido: 1.5 min. Presenta los números reales acumulados desde el Sprint Experimental (2) hasta el Sprint 10: 73/73 historias, 80 PRs, 3,742 pruebas automatizadas en 5 niveles y 34 bloqueantes interceptados antes de llegar a develop.">
+    <!-- SLIDE 14: EJE 3 — WIDGET DE ESCRITORIO TAURI V2 -->
+    <section class="slide" data-section="Eje 3: Arquitectura" data-title="Widget de Escritorio (Tauri v2 + Rust)" data-notes="Tiempo sugerido: 1.5 min. Presenta el cliente de escritorio tesishub-widget (Tauri v2 + Rust + sidecar Node.js): autenticación OIDC/PKCE con OS Keyring, empaquetado nativo en 153-231 ms vs 4.9 s, validación RV-07 en 2 ms y sincronización de preferencias /users/me/settings.">
       <div class="slide-inner">
         <div class="slide-header">
-          <h2>Avances acumulados hasta el Sprint 10</h2>
-          <p class="lead"><strong>73 de 73 historias</strong> completadas en 9 sprints y <strong>80 PRs</strong> fusionados a <code>develop</code> con 100% de gates en verde.</p>
+          <h2>Cliente de escritorio: Widget Tauri v2</h2>
+          <p class="lead"><code>tesishub-widget</code> (Tauri v2 + Rust + sidecar Node.js) acerca el flujo de revisión y compilación al escritorio sin fricción de línea de comandos.</p>
         </div>
         <div class="grid-4" style="margin-bottom:18px;">
           <div class="panel panel-accent-cyan">
-            <div class="mono text-cyan" style="font-size:1.95rem; font-weight:700;">73 / 73</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Historias completadas (Sprints 2–10 · 80 PRs)</div>
+            <div class="mono text-cyan" style="font-size:1.85rem; font-weight:700;">153–231 ms</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Empaquetado nativo Rust (vs. 4.9 s en zip naive)</div>
           </div>
           <div class="panel panel-accent-emerald">
-            <div class="mono text-emerald" style="font-size:1.95rem; font-weight:700;">3,742</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Pruebas totales (1,573 Back · 1,760 Jest · 308 E2E · 93 MDX · 8 Infra)</div>
+            <div class="mono text-emerald" style="font-size:1.85rem; font-weight:700;">2 ms</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Validación previa regla <code>RV-07</code> en cliente</div>
+          </div>
+          <div class="panel panel-accent-indigo">
+            <div class="mono text-indigo" style="font-size:1.85rem; font-weight:700;">31.9 MiB</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">RAM idle debug (WS · 4.8 MiB Private)</div>
           </div>
           <div class="panel panel-accent-amber">
-            <div class="mono text-amber" style="font-size:1.95rem; font-weight:700;">34</div>
+            <div class="mono text-amber" style="font-size:1.85rem; font-weight:700;">167</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Pruebas (137 <code>cargo test</code> + 30 <code>node:test</code>)</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel panel-accent-cyan">
+            <h3>Arquitectura y seguridad (HUB-142 a HUB-144)</h3>
+            <ul class="clean-list" style="margin-top:12px;">
+              <li><span><strong>Núcleo nativo:</strong> Tauri v2 en Rust con bandeja del sistema y sidecar Node.js para orquestación de entregas locales.</span></li>
+              <li><span><strong>OIDC + PKCE seguro:</strong> callback local <code>http://127.0.0.1/callback</code>, <code>state</code>/<code>nonce</code> CSPRNG y resguardo de tokens en <strong>OS Keyring</strong>.</span></li>
+              <li><span><strong>Sincronización local:</strong> compilación y envío de iteraciones verificados con 118 <code>cargo test</code> + 16 <code>npm test</code> en HUB-144.</span></li>
+            </ul>
+          </div>
+          <div class="panel panel-accent-emerald">
+            <h3>Sincronización y empaquetado (HUB-145 y HUB-146)</h3>
+            <ul class="clean-list" style="margin-top:12px;">
+              <li><span><strong>Preferencias unificadas:</strong> sincronización bidireccional mediante <code>/users/me/settings</code> entre Backend, Widget y Frontend Web.</span></li>
+              <li><span><strong>Tolerancia de artefactos:</strong> rechazos reducidos de <code>2/3</code> a <code>0/3</code> con compresión y filtrado nativo en Rust.</span></li>
+              <li><span><strong>Nota de compilación release:</strong> el instalador/<code>.exe</code> release quedó como <em>No medido en host</em> (el antivirus bloqueó <code>build_script_build.exe</code>).</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: AVANCES ACUMULADOS (SPRINTS 2-12) Y HALLAZGOS -->
+    <section class="slide" data-section="Avances" data-title="Métricas Acumuladas (Sprints 2–12)" data-notes="Tiempo sugerido: 1.5 min. Presenta los números reales acumulados desde el Sprint Experimental (2) hasta el Sprint 12: 87/87 historias, 98 PRs, 4,337 pruebas automatizadas y 36 bloqueantes interceptados antes de llegar a develop.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <h2>Avances acumulados hasta el Sprint 12</h2>
+          <p class="lead"><strong>87 de 87 historias</strong> completadas en 11 sprints y <strong>98 PRs</strong> fusionados a <code>develop</code> con 100% de gates en verde.</p>
+        </div>
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="panel panel-accent-cyan">
+            <div class="mono text-cyan" style="font-size:1.95rem; font-weight:700;">87 / 87</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Historias completadas (Sprints 2–12 · 98 PRs)</div>
+          </div>
+          <div class="panel panel-accent-emerald">
+            <div class="mono text-emerald" style="font-size:1.95rem; font-weight:700;">4,337</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">1,759 Back · 1,948 Jest · 362 E2E · 167 Widget · 93 MDX · 8 Infra</div>
+          </div>
+          <div class="panel panel-accent-amber">
+            <div class="mono text-amber" style="font-size:1.95rem; font-weight:700;">36</div>
             <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Bloqueantes pre-merge atrapados empíricamente (0% falsos positivos)</div>
           </div>
           <div class="panel panel-accent-indigo">
-            <div class="mono text-indigo" style="font-size:1.95rem; font-weight:700;">749.12 kB</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Bundle inicial Frontend (límite ≤ 750 kB · 0 warnings)</div>
+            <div class="mono text-indigo" style="font-size:1.95rem; font-weight:700;">746.74 kB</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Bundle inicial Frontend (≤ 750 kB · 0 violaciones axe)</div>
           </div>
         </div>
         <div class="panel" style="padding:14px 18px;">
@@ -1969,6 +2019,12 @@
                 <td>29 / 29 PRs</td>
                 <td>1,573 Back · 1,760 Jest · 308 E2E · 93 MDX</td>
                 <td>Navegación, visor continuo, editor Markdown en <code>@defer</code> y contraste AA</td>
+              </tr>
+              <tr>
+                <td>Sprints 11–12</td>
+                <td>14 / 18 PRs</td>
+                <td>1,759 Back · 1,948 Jest · 362 E2E · 167 Widget</td>
+                <td>Hilos en línea, identidad institucional, Widget Tauri v2 (<code>HUB-142..146</code>), sync <code>/users/me/settings</code> y URLs en inglés (<code>HUB-147</code>)</td>
               </tr>
             </tbody>
           </table>
@@ -2021,9 +2077,9 @@
           <div class="panel panel-accent-emerald">
             <h3>Aportes demostrados</h3>
             <ul class="clean-list" style="margin-top:14px;">
-              <li><span><strong>Maker–Checker desacoplado:</strong> 73/73 historias en 9 sprints sin sesgo de confirmación y con 34 bloqueantes interceptados.</span></li>
+              <li><span><strong>Maker–Checker desacoplado:</strong> 87/87 historias en 11 sprints sin sesgo de confirmación y con 36 bloqueantes interceptados.</span></li>
               <li><span><strong>Pizarra en Jira:</strong> coordina agentes heterogéneos de forma determinista sin protocolos punto a punto.</span></li>
-              <li><span><strong>MVP del Módulo 1 prácticamente listo:</strong> arquitectura hexagonal, visor MDX continuo, comentarios anclados, iteraciones y flujo de aprobación completo.</span></li>
+              <li><span><strong>MVP del Módulo 1 y Widget Tauri v2 listos:</strong> arquitectura hexagonal, visor MDX continuo, hilos en línea, identidad institucional, URLs estandarizadas y cliente de escritorio nativo.</span></li>
             </ul>
           </div>
           <div class="panel panel-accent-cyan">
@@ -2037,10 +2093,11 @@
         </div>
         <div style="margin-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <span class="mono text-cyan" style="font-size:0.95rem;">¿Preguntas o comentarios?</span>
-          <div style="display:flex; gap:10px;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <span class="tag">fcbiyt-uatx/tesishub-backend</span>
             <span class="tag">fcbiyt-uatx/tesishub-frontend</span>
             <span class="tag">fcbiyt-uatx/tesishub-infra</span>
+            <span class="tag tag-amber">fcbiyt-uatx/tesishub-widget</span>
           </div>
         </div>
       </div>
@@ -2057,7 +2114,7 @@
 
   <div class="overview-overlay" id="overview-overlay" aria-label="Vista general de diapositivas">
     <div style="max-width:1220px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-      <h2>Mapa de la presentación (16 slides)</h2>
+      <h2>Mapa de la presentación (17 slides)</h2>
       <button class="btn-icon" id="close-overview" type="button">Cerrar (G)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
