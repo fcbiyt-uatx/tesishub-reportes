@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Histórico de Sprints (2–11) — TesisHub</title>
+  <title>Panel Histórico de Sprints (2–12) — TesisHub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -103,7 +103,7 @@
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-2">
-      <div class="flex items-center gap-2"><span class="font-semibold text-[var(--foreground)]">Panel Histórico (Sprints 2–11)</span><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-11.html" class="text-[var(--link)] hover:underline font-medium">Ver Reporte Detallado Sprint 11 →</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-10.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 10</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-9.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 9</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-8.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 8</a></div>
+      <div class="flex items-center gap-2"><span class="font-semibold text-[var(--foreground)]">Panel Histórico (Sprints 2–12)</span><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-12.html" class="text-[var(--link)] hover:underline font-medium">Ver Reporte Detallado Sprint 12 →</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-11.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 11</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-10.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 10</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-9.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 9</a><span class="text-[var(--muted-foreground)]">·</span><a href="./sprint-8.html" class="text-[var(--muted-foreground)] hover:underline">Sprint 8</a></div>
       <button id="theme-toggle" type="button" onclick="toggleTheme()" class="px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer">🌙 Modo oscuro</button>
     </div>
     <!-- Header -->
@@ -112,10 +112,10 @@
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--border)] font-mono text-[var(--muted-foreground)]">TesisHub · Módulo 1</span>
-            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">81 / 81 Historias Completadas</span>
-            <span class="text-[var(--muted-foreground)]">10 Sprints Documentados (Nov – Dic 2026)</span>
+            <span class="px-2 py-0.5 rounded-full bg-[var(--card)] border border-[var(--success)] text-[var(--success)] font-medium">87 / 87 Historias Completadas</span>
+            <span class="text-[var(--muted-foreground)]">11 Sprints Documentados (Nov – Dic 2026)</span>
           </div>
-          <h1 class="text-2xl font-bold tracking-tight">Panel Histórico de Sprints (2 – 11)</h1>
+          <h1 class="text-2xl font-bold tracking-tight">Panel Histórico de Sprints (2 – 12)</h1>
           <p class="text-sm text-[var(--muted-foreground)]">
             Explora la evolución acumulada del proyecto o selecciona cualquier sprint individual para revisar sus entregables, cobertura y hallazgos Maker–Checker.
           </p>
@@ -610,6 +610,50 @@
           { key: 'HUB-138', sp: 3, area: 'Frontend', pr: 'Front #65 (6fbf02d)', rounds: '1 ronda', desc: 'Identidad institucional dinámica, botón oficial de Microsoft y enlace de soporte condicional.' },
           { key: 'HUB-140', sp: 1, area: 'Frontend', pr: 'Front #66 (211c782)', rounds: '1 ronda', desc: 'Fix desborde en panel «Revisión» (fecha bajo «Aprobó …») y tope --thread-max: 50rem.' }
         ]
+      },
+      {
+        id: 's12',
+        shortLabel: 'Sprint 12',
+        title: 'Sprint 12 — Widget Tauri v2, Sincronización de Apariencia y URLs en Inglés',
+        jiraId: 'ID 144',
+        date: '1 – 5 dic 2026',
+        sp: 28,
+        storiesDone: 6,
+        storiesTotal: 6,
+        prsCount: 8,
+        avgRounds: '1.25 rondas/PR',
+        repos: ['tesishub-widget', 'tesishub-backend', 'tesishub-frontend'],
+        summary: 'Lanzamiento del cliente de escritorio tesishub-widget (Tauri v2 + Rust + sidecar Node.js + OIDC/PKCE + empaquetado nativo 153–231 ms), sincronización de preferencias de apariencia (/users/me/settings) entre Backend, Widget y Frontend, y estandarización de rutas y ?tab= al inglés con retrocompatibilidad (bundle 746.74 kB ≤ 750 kB).',
+        metrics: {
+          backTests: 1759,
+          frontJest: 1948,
+          frontPlaywright: 362,
+          mdxValidador: 93,
+          infraE2e: 8,
+          widgetTests: 167,
+          backCoverage: '97.40% líneas / 90.41% ramas',
+          frontCoverage: '96.52% stmts / 85.80% branches',
+          bugsCaught: 1,
+          bundleNote: '746.74 kB inicial (≤ 750 kB; 0 violaciones axe)'
+        },
+        highlights: [
+          'Scaffold Tauri v2 + Rust + sidecar Node.js + bandeja del sistema en tesishub-widget (HUB-142).',
+          'Autenticación OIDC + PKCE con callback http://127.0.0.1/callback y OS Keyring (HUB-143).',
+          'Sincronización y compilación local de entregas (HUB-144) + empaquetado nativo Rust en 153–231 ms, RV-07 en 2 ms y 31.9 MiB WS idle (HUB-146).',
+          'Sincronización de preferencias /users/me/settings entre Backend, Widget y Frontend (HUB-145).',
+          'Estandarización de URLs al inglés (?tab=summary|versions|document, /settings/profile|appearance|ai-review, /dev/journey|notices) con replaceUrl y redirecciones explícitas (HUB-147).'
+        ],
+        catches: [
+          '🟠 HUB-143 Widget (R1→R2): Redirect URI PKCE http://127.0.0.1/callback y preconnect corregidos antes del merge (79 cargo test).'
+        ],
+        stories: [
+          { key: 'HUB-142', sp: 5, area: 'Widget', pr: 'Widget #1 (d3d1261)', rounds: '1 ronda', desc: 'Scaffold Tauri v2 + Rust + sidecar Node.js y bandeja del sistema (36 cargo test).' },
+          { key: 'HUB-143', sp: 5, area: 'Widget', pr: 'Widget #2 (cf5048f)', rounds: '2 rondas', desc: 'Autenticación OIDC + PKCE http://127.0.0.1/callback y OS Keyring (1 🟠 resuelto).' },
+          { key: 'HUB-144', sp: 5, area: 'Widget', pr: 'Widget #3 (0b1d880)', rounds: '1 ronda', desc: 'Sincronización y compilación local de entregas (118 cargo + 16 npm test).' },
+          { key: 'HUB-145', sp: 5, area: 'Full-stack', pr: 'Back #48 (4a7f40a) · Widget #4 (10e9113) · Front #68 (7f071c8)', rounds: '1 / 1 / 2 rondas', desc: 'Sincronización de preferencias de apariencia (/users/me/settings) entre Backend, Widget y Frontend.' },
+          { key: 'HUB-146', sp: 5, area: 'Widget', pr: 'Widget #5 (7d9c420)', rounds: '1 ronda', desc: 'Empaquetado nativo Rust (153–231 ms), RV-07 en 2 ms, rechazos 0/3 y 31.9 MiB WS idle.' },
+          { key: 'HUB-147', sp: 3, area: 'Frontend', pr: 'Front #69 (f2fb335)', rounds: '1 ronda', desc: 'URLs en inglés (?tab=, /settings/*, /dev/*) con retrocompatibilidad replaceUrl y redirecciones explícitas.' }
+        ]
       }
     ];
 
@@ -618,7 +662,7 @@
     function renderNav() {
       const nav = document.getElementById('sprint-nav');
       const items = [
-        { id: 'global', label: 'Vista Global (Sprints 2–11)' },
+        { id: 'global', label: 'Vista Global (Sprints 2–12)' },
         { id: 'orchestration', label: 'Configuración de Orquestación' },
         ...sprints.map(s => ({ id: s.id, label: s.shortLabel }))
       ];
@@ -660,8 +704,8 @@
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Crecimiento Suite de Pruebas</div>
-            <div class="text-2xl font-bold tabular-nums">204 → 4,035</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Multiplicado ×19.8 entre Sprint 2 y Sprint 11 con 0 fallos.</p>
+            <div class="text-2xl font-bold tabular-nums">204 → 4,337</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Multiplicado ×21.3 entre Sprint 2 y Sprint 12 con 0 fallos.</p>
           </div>
           <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
             <div class="text-xs text-[var(--muted-foreground)]">Bloqueantes Atrapados</div>
@@ -675,13 +719,13 @@
           <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <h2 class="text-base font-semibold">Crecimiento Acumulado de Pruebas (Sprints 2–11)</h2>
-                <p class="text-xs text-[var(--muted-foreground)]">Evolución de tests en Backend (Surefire+Failsafe), Frontend Jest y Playwright/Validador.</p>
+                <h2 class="text-base font-semibold">Crecimiento Acumulado de Pruebas (Sprints 2–12)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">Evolución de tests en Backend (Surefire+Failsafe), Frontend Jest y Playwright/MDX/Widget.</p>
               </div>
               <div class="flex flex-wrap gap-2 text-xs text-[var(--muted-foreground)]">
                 <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-1)"></span>Backend</span>
                 <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-2)"></span>Jest</span>
-                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-3)"></span>E2E/MDX</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm" style="background:var(--chart-3)"></span>E2E/MDX/Widget</span>
               </div>
             </div>
             <div id="global-tests-chart" class="w-full"></div>
@@ -740,12 +784,12 @@
       const container = document.getElementById('global-tests-chart');
       const w = 520, h = 240, padL = 44, padR = 16, padT = 18, padB = 34;
       const chartW = w - padL - padR, chartH = h - padT - padB;
-      const maxVal = 4400;
+      const maxVal = 4800;
       const barW = 24;
       const step = chartW / sprints.length;
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto" role="img" aria-label="Crecimiento acumulado de pruebas por sprint">`;
-      [0, 1100, 2200, 3300, 4400].forEach(t => {
+      [0, 1200, 2400, 3600, 4800].forEach(t => {
         const y = padT + chartH - (t / maxVal) * chartH;
         svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
         svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="10.5" font-family="monospace">${t}</text>`;
@@ -756,7 +800,7 @@
         const x = cx - barW / 2;
         const back = s.metrics.backTests || 0;
         const jest = s.metrics.frontJest || 0;
-        const e2e = (s.metrics.frontPlaywright || 0) + (s.metrics.mdxValidador || 0) + (s.metrics.infraE2e || 0);
+        const e2e = (s.metrics.frontPlaywright || 0) + (s.metrics.mdxValidador || 0) + (s.metrics.infraE2e || 0) + (s.metrics.widgetTests || 0);
         const total = back + jest + e2e;
 
         let curY = padT + chartH;
@@ -975,6 +1019,11 @@
           span: 'Sprint 11',
           badge: 'Failover 3 Niveles + 4,035 Tests',
           detail: '8 historias (36 SP) en Backend y Frontend con failover transparente Claude Code CLI Opus → Swarm Sonnet 5.5 → Swarm Argon (esfuerzo medium), bundle reducido a 743.75 kB y verificación E2E local completa en ambos worktrees.'
+        },
+        {
+          span: 'Sprint 12',
+          badge: 'Widget Tauri v2 + 4,337 Tests',
+          detail: '6 historias (28 SP) estrenando el 4.º repositorio tesishub-widget (Tauri v2 + Rust + Node sidecar) junto con Backend y Frontend bajo esfuerzo medium, cerrando con 1.25 rondas/PR y 4,337 pruebas verificadas localmente.'
         }
       ];
 
@@ -1073,7 +1122,7 @@
         <!-- Evolution across Sprints -->
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
           <div>
-            <h2 class="text-base font-semibold">Evolución de la Orquestación (Sprints 2 – 11)</h2>
+            <h2 class="text-base font-semibold">Evolución de la Orquestación (Sprints 2 – 12)</h2>
             <p class="text-xs text-[var(--muted-foreground)]">Cómo evolucionó el pipeline autónomo desde el experimento inicial hasta el failover completo en Swarm UI.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
