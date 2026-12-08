@@ -969,7 +969,7 @@
   <canvas id="bg-3d" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="17" aria-valuenow="1">
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1">
     <div class="progress-fill" id="progress-fill"></div>
   </div>
 
@@ -984,7 +984,7 @@
     </div>
     <div class="hud-meta">
       <span class="hud-pill" id="section-label">Contexto</span>
-      <span id="slide-counter">01 / 17</span>
+      <span id="slide-counter">01 / 18</span>
     </div>
   </header>
 
@@ -1027,7 +1027,7 @@
             <div class="cube-face face-back">Maker–Checker<span>Claude + Gemini</span></div>
             <div class="cube-face face-right">Angular · Tauri<span>Spring Boot</span></div>
             <div class="cube-face face-left">Revisión<span>MDX + IA</span></div>
-            <div class="cube-face face-top">On-Premise<span>RNF #1</span></div>
+            <div class="cube-face face-top">On-Premise<span>Soberanía de datos</span></div>
             <div class="cube-face face-bottom">Docker CI<span>4,337 Tests</span></div>
           </div>
         </div>
@@ -1484,9 +1484,10 @@
               <rect x="440" y="232" width="235" height="154" rx="14" fill="rgba(120,53,15,0.28)" stroke="#fbbf24" stroke-width="1.6"/>
               <text x="460" y="260" fill="#f1f5f9" font-family="Bricolage Grotesque, sans-serif" font-size="15.5" font-weight="700">GitHub PR + Actions</text>
               <text x="460" y="280" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="12">Artefacto compartido</text>
-              <text x="460" y="308" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">• Diff y checks remotos</text>
+              <text x="460" y="308" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">• Diff y checks de CI remotos</text>
               <text x="460" y="330" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">• Hallazgos duales (PR + Jira)</text>
-              <text x="460" y="352" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">• Merge protegido a develop</text>
+              <text x="460" y="352" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">• Merge a develop con CI en verde</text>
+              <text x="460" y="372" fill="#cbd5e1" font-family="IBM Plex Sans, sans-serif" font-size="12.5">  y PR aprobado (por convención)</text>
             </g>
 
             <g class="bb-item" data-phase="all checker fix">
@@ -1876,7 +1877,7 @@
     </section>
 
     <!-- SLIDE 13: EJE 3 — STACK Y SOBERANÍA -->
-    <section class="slide" data-section="Eje 3: Arquitectura" data-title="Stack Técnico y Soberanía de Datos" data-notes="Tiempo sugerido: 1 min. Resume las decisiones tecnológicas de cada capa y el cumplimiento estricto de RNF #1 (soberanía de datos on-premise).">
+    <section class="slide" data-section="Eje 3: Arquitectura" data-title="Stack Técnico y Soberanía de Datos" data-notes="Tiempo sugerido: 1 min. Resume las decisiones tecnológicas de cada capa y el cumplimiento estricto del requisito de soberanía de datos (on-premise).">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Stack técnico y soberanía de datos</h2>
@@ -1902,7 +1903,7 @@
             </ul>
           </div>
           <div class="panel panel-accent-emerald">
-            <h3>Soberanía (RNF #1)</h3>
+            <h3>Soberanía de datos</h3>
             <p class="mono text-emerald" style="font-size: 0.875rem; margin-bottom:12px;">Infraestructura UATx</p>
             <ul class="clean-list">
               <li><span><strong>Cero fuga a la nube:</strong> ningún borrador de tesis sale a APIs comerciales externas.</span></li>
@@ -1915,7 +1916,7 @@
     </section>
 
     <!-- SLIDE 14: EJE 3 — WIDGET DE ESCRITORIO TAURI V2 -->
-    <section class="slide" data-section="Eje 3: Arquitectura" data-title="Widget de Escritorio (Tauri v2 + Rust)" data-notes="Tiempo sugerido: 1.5 min. Presenta el cliente de escritorio tesishub-widget (Tauri v2 + Rust + sidecar Node.js): autenticación OIDC/PKCE con OS Keyring, empaquetado nativo en 153-231 ms vs 4.9 s, validación RV-07 en 2 ms y sincronización de preferencias /users/me/settings.">
+    <section class="slide" data-section="Eje 3: Arquitectura" data-title="Widget de Escritorio (Tauri v2 + Rust)" data-notes="Tiempo sugerido: 1.5 min. Presenta el cliente de escritorio tesishub-widget (Tauri v2 + Rust + sidecar Node.js): autenticación OIDC/PKCE con OS Keyring, empaquetado nativo en 153-231 ms vs 4.9 s, validación del archivo raíz en 2 ms y sincronización de preferencias /users/me/settings.">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Cliente de escritorio: Widget Tauri v2</h2>
@@ -1928,7 +1929,7 @@
           </div>
           <div class="panel panel-accent-emerald">
             <div class="mono text-emerald" style="font-size:1.85rem; font-weight:700;">2 ms</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Validación previa regla <code>RV-07</code> en cliente</div>
+            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Validación en cliente del archivo raíz único (<code>\documentclass</code>)</div>
           </div>
           <div class="panel panel-accent-indigo">
             <div class="mono text-indigo" style="font-size:1.85rem; font-weight:700;">31.9 MiB</div>
@@ -1941,15 +1942,15 @@
         </div>
         <div class="grid-2">
           <div class="panel panel-accent-cyan">
-            <h3>Arquitectura y seguridad (HUB-142 a HUB-144)</h3>
+            <h3>Arquitectura y seguridad</h3>
             <ul class="clean-list" style="margin-top:12px;">
               <li><span><strong>Núcleo nativo:</strong> Tauri v2 en Rust con bandeja del sistema y sidecar Node.js para orquestación de entregas locales.</span></li>
               <li><span><strong>OIDC + PKCE seguro:</strong> callback local <code>http://127.0.0.1/callback</code>, <code>state</code>/<code>nonce</code> CSPRNG y resguardo de tokens en <strong>OS Keyring</strong>.</span></li>
-              <li><span><strong>Sincronización local:</strong> compilación y envío de iteraciones verificados con 118 <code>cargo test</code> + 16 <code>npm test</code> en HUB-144.</span></li>
+              <li><span><strong>Sincronización local:</strong> compilación y envío de iteraciones verificados con 118 <code>cargo test</code> + 16 <code>npm test</code>.</span></li>
             </ul>
           </div>
           <div class="panel panel-accent-emerald">
-            <h3>Sincronización y empaquetado (HUB-145 y HUB-146)</h3>
+            <h3>Sincronización y empaquetado</h3>
             <ul class="clean-list" style="margin-top:12px;">
               <li><span><strong>Preferencias unificadas:</strong> sincronización bidireccional mediante <code>/users/me/settings</code> entre Backend, Widget y Frontend Web.</span></li>
               <li><span><strong>Tolerancia de artefactos:</strong> rechazos reducidos de <code>2/3</code> a <code>0/3</code> con compresión y filtrado nativo en Rust.</span></li>
@@ -2000,7 +2001,7 @@
                 <td>Sprints 2–3</td>
                 <td>12 / 13 PRs</td>
                 <td>636 Back · 285 Jest · 41 E2E</td>
-                <td>Base Maker–Checker, CU-01, validador seguro de ZIP, fix <code>ZIP64</code> overflow y <code>CRLF</code></td>
+                <td>Base Maker–Checker, creación de espacios de trabajo, validador seguro de ZIP, fix <code>ZIP64</code> overflow y <code>CRLF</code></td>
               </tr>
               <tr>
                 <td>Sprints 4–6</td>
@@ -2024,10 +2025,60 @@
                 <td>Sprints 11–12</td>
                 <td>14 / 18 PRs</td>
                 <td>1,759 Back · 1,948 Jest · 362 E2E · 167 Widget</td>
-                <td>Hilos en línea, identidad institucional, Widget Tauri v2 (<code>HUB-142..146</code>), sync <code>/users/me/settings</code> y URLs en inglés (<code>HUB-147</code>)</td>
+                <td>Hilos en línea, identidad institucional, Widget Tauri v2, sincronización de preferencias (<code>/users/me/settings</code>) y URLs en inglés</td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE: DESPLIEGUE DE QA EN AZURE -->
+    <section class="slide" data-section="Avances" data-title="Despliegue de QA en Azure for Students" data-notes="Tiempo sugerido: 1.5 min. Muestra que los Módulos 1 y 2 ya corren juntos en https://qa.tesishub.tech y que el flujo se probó de punta a punta el 8 de diciembre: inicio de sesión institucional, creación de un proyecto con su repositorio en GitLab y una invitación por correo. Aclara que QA usa datos de prueba con la IA simulada; producción sigue siendo on-premise en la UATx.">
+      <div class="slide-inner">
+        <div class="slide-header">
+          <h2>Despliegue de QA en Azure for Students</h2>
+          <p class="lead">Los Módulos 1 y 2 corren juntos en <code>https://qa.tesishub.tech</code>: inicio de sesión institucional, proyecto con repositorio real en GitLab e invitaciones por correo, verificados de punta a punta.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); gap:18px; align-items:start;">
+          <div class="panel" style="padding:10px; min-width:0;">
+            <img src="./diagramas/qa-azure.png" alt="Servicios del entorno de QA en Azure: Traefik, SPA Angular, API Spring Boot, content-manager, procesador, GitLab CE y PostgreSQL 16, con Entra ID y Resend fuera de la VM" style="display:block; width:100%; height:auto; border-radius:8px;" />
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="panel panel-accent-cyan" style="padding:12px 14px;">
+                <div class="mono text-cyan" style="font-size:1.3rem; font-weight:700;">≈ 45 USD</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px; line-height:1.35;">al mes: VM de 2 vCPU y 8 GB, disco e IP fija</div>
+              </div>
+              <div class="panel panel-accent-emerald" style="padding:12px 14px;">
+                <div class="mono text-emerald" style="font-size:1.3rem; font-weight:700;">15:00–23:00</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px; line-height:1.35;">encendida (hora del centro); se apaga sola</div>
+              </div>
+              <div class="panel panel-accent-indigo" style="padding:12px 14px;">
+                <div class="mono text-indigo" style="font-size:1.3rem; font-weight:700;">7 servicios</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px; line-height:1.35;">en Docker Compose, con healthchecks</div>
+              </div>
+              <div class="panel panel-accent-amber" style="padding:12px 14px;">
+                <div class="mono text-amber" style="font-size:1.3rem; font-weight:700;">80 / 443</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px; line-height:1.35;">únicos puertos abiertos; HTTPS</div>
+              </div>
+            </div>
+            <div class="panel panel-accent-emerald" style="padding:16px 18px;">
+              <h3>Decisiones de seguridad</h3>
+              <ul class="clean-list" style="margin-top:10px; gap:8px;">
+                <li><span><strong>Infraestructura como código:</strong> Bicep y GitHub Actions con OIDC, sin secretos guardados.</span></li>
+                <li><span><strong>Código privado:</strong> las imágenes se construyen en la VM con llaves de solo lectura.</span></li>
+                <li><span><strong>Secretos solo en la VM;</strong> los ids reales de Entra no están en ningún repositorio.</span></li>
+                <li><span><strong>Soberanía:</strong> QA usa datos de prueba y la IA simulada; producción sigue on-premise en la UATx.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; font-size:0.875rem; color:var(--text-secondary);">
+          <span>Pendiente:</span>
+          <span class="tag tag-amber">Respaldos de PostgreSQL</span>
+          <span class="tag tag-amber">Pipeline de despliegue</span>
+          <span class="tag tag-amber">Módulo 3 real</span>
         </div>
       </div>
     </section>
@@ -2067,7 +2118,7 @@
     </section>
 
     <!-- SLIDE 16: CONCLUSIONES Y ROADMAP -->
-    <section class="slide" data-section="Cierre" data-title="Conclusiones y Próximos Pasos" data-notes="Tiempo sugerido: 1 min. Cierra conectando los tres ejes: el MVP del Módulo 1 está prácticamente terminado y el roadmap inmediato se centra en las pruebas integrales del MVP y la integración real con los Módulos 2 y 3.">
+    <section class="slide" data-section="Cierre" data-title="Conclusiones y Próximos Pasos" data-notes="Tiempo sugerido: 1 min. Cierra conectando los tres ejes: el MVP del Módulo 1 está prácticamente terminado y la integración real con el Módulo 2 ya funciona en QA y el roadmap inmediato se centra en el Módulo 3, las pruebas con usuarios piloto y la operación del entorno de QA.">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Conclusiones y próximos pasos hacia el MVP</h2>
@@ -2080,14 +2131,16 @@
               <li><span><strong>Maker–Checker desacoplado:</strong> 87/87 historias en 11 sprints sin sesgo de confirmación y con 36 bloqueantes interceptados.</span></li>
               <li><span><strong>Pizarra en Jira:</strong> coordina agentes heterogéneos de forma determinista sin protocolos punto a punto.</span></li>
               <li><span><strong>MVP del Módulo 1 y Widget Tauri v2 listos:</strong> arquitectura hexagonal, visor MDX continuo, hilos en línea, identidad institucional, URLs estandarizadas y cliente de escritorio nativo.</span></li>
+              <li><span><strong>QA en Azure:</strong> Módulos 1 y 2 reales en <code>qa.tesishub.tech</code> con HTTPS e inicio de sesión institucional.</span></li>
             </ul>
           </div>
           <div class="panel panel-accent-cyan">
             <h3>Roadmap inmediato</h3>
             <ul class="clean-list" style="margin-top:14px;">
-              <li><span><strong>Pruebas integrales del MVP:</strong> validación end-to-end del ciclo completo (espacios de trabajo, propuestas de cambio, revisión y consolidación) con usuarios piloto.</span></li>
-              <li><span><strong>Integración con Módulo 2 (Versionado):</strong> conmutar el adaptador mock por el cliente HTTP real contra GitLab CE y conversión a MDX.</span></li>
-              <li><span><strong>Integración con Módulo 3 (Agente IA):</strong> conectar el adaptador real hacia el servicio de inferencia on-premise (Ollama / vLLM).</span></li>
+              <li><span><strong>Integración con Módulo 2 (Versionado) <span class="tag tag-emerald" style="font-size:0.75rem; padding:1px 7px;">Hecho</span>:</strong> el Módulo 1 ya usa el content-manager real; en QA, crear un proyecto genera su repositorio en GitLab CE y convierte la plantilla a MDX.</span></li>
+              <li><span><strong>Integración con Módulo 3 (Agente IA):</strong> pendiente; en QA la revisión con IA sigue simulada. Falta conectar el adaptador real hacia la inferencia on-premise (Ollama / vLLM).</span></li>
+              <li><span><strong>Pruebas integrales con usuarios piloto:</strong> recorrer en QA el ciclo completo (espacios de trabajo, propuestas de cambio, revisión y consolidación).</span></li>
+              <li><span><strong>Operación de QA:</strong> respaldos y pruebas de aislamiento de PostgreSQL, y pipeline de despliegue con GitHub Actions.</span></li>
             </ul>
           </div>
         </div>
@@ -2114,7 +2167,7 @@
 
   <div class="overview-overlay" id="overview-overlay" aria-label="Vista general de diapositivas">
     <div style="max-width:1220px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-      <h2>Mapa de la presentación (17 slides)</h2>
+      <h2>Mapa de la presentación (18 slides)</h2>
       <button class="btn-icon" id="close-overview" type="button">Cerrar (G)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
