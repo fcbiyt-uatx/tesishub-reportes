@@ -1,8 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('tesishub-deck-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <title>Módulo 1 (Plataforma) — Avances de Implementación y Metodología Multi-Agente</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -852,6 +860,13 @@
       color: var(--text-primary);
     }
 
+    .btn-icon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
     .btn-icon:focus-visible, .btn-chip:focus-visible, .fsm-state:focus-visible {
       outline: 2px solid var(--accent-cyan);
       outline-offset: 2px;
@@ -953,6 +968,245 @@
       font-size: 1rem;
       font-weight: 600;
       color: var(--text-primary);
+    }
+
+    /* Overview: show / hide slides */
+    .overview-head {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .overview-head-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .overview-hint {
+      max-width: 1220px;
+      margin: 8px auto 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .overview-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: default;
+    }
+
+    .overview-card .ov-open {
+      all: unset;
+      display: block;
+      cursor: pointer;
+      text-align: left;
+      border-radius: 6px;
+    }
+
+    .overview-card .ov-open:disabled {
+      cursor: default;
+    }
+
+    .overview-card .ov-toggle {
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .overview-card .ov-toggle:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .overview-card .ov-toggle:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .overview-card .ov-open:focus-visible,
+    .overview-card .ov-toggle:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .overview-card.is-hidden {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    .overview-card.is-hidden:hover {
+      opacity: 0.8;
+    }
+
+    .overview-card.is-hidden .ov-title {
+      text-decoration: line-through;
+    }
+
+    /* Theme-specific images */
+    html[data-theme="dark"] .only-light,
+    html[data-theme="light"] .only-dark {
+      display: none !important;
+    }
+
+    /* ===== Light theme ===== */
+    html[data-theme="light"] {
+      --bg-void: #f4f6fa;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eef2f7;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(14, 116, 144, 0.4);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #5b6474;
+      --accent-cyan: #0e7490;
+      --accent-indigo: #4338ca;
+      --accent-emerald: #047857;
+      --accent-amber: #b45309;
+      --accent-rose: #be123c;
+    }
+
+    html[data-theme="light"] ::selection {
+      background: rgba(14, 116, 144, 0.2);
+    }
+
+    html[data-theme="light"] .bg-vignette {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(14, 116, 144, 0.07), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(67, 56, 202, 0.06), transparent 48%),
+        radial-gradient(ellipse at center, transparent 50%, rgba(226, 232, 240, 0.85) 100%);
+    }
+
+    html[data-theme="light"] .progress-track { background: rgba(15, 23, 42, 0.1); }
+    html[data-theme="light"] .slide { scrollbar-color: rgba(15, 23, 42, 0.25) transparent; }
+
+    html[data-theme="light"] .hud-pill,
+    html[data-theme="light"] .btn-icon,
+    html[data-theme="light"] .tag,
+    html[data-theme="light"] .cover-credits,
+    html[data-theme="light"] .cube-face,
+    html[data-theme="light"] .stack-layer,
+    html[data-theme="light"] .arch-inspector {
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    html[data-theme="light"] .tag-cyan { background: rgba(14, 116, 144, 0.08); }
+    html[data-theme="light"] .tag-emerald { background: rgba(4, 120, 87, 0.08); }
+    html[data-theme="light"] .tag-amber { background: rgba(180, 83, 9, 0.08); }
+    html[data-theme="light"] .tag-indigo { background: rgba(67, 56, 202, 0.08); }
+    html[data-theme="light"] code { background: rgba(14, 116, 144, 0.08); }
+
+    html[data-theme="light"] .panel-accent-cyan { background: rgba(236, 254, 255, 0.88); }
+    html[data-theme="light"] .panel-accent-indigo { background: rgba(238, 242, 255, 0.88); }
+    html[data-theme="light"] .panel-accent-emerald { background: rgba(236, 253, 245, 0.88); }
+    html[data-theme="light"] .panel-accent-amber { background: rgba(255, 251, 235, 0.9); }
+    html[data-theme="light"] .panel:hover { border-color: rgba(15, 23, 42, 0.28); }
+
+    html[data-theme="light"] .layer-1,
+    html[data-theme="light"] .layer-2,
+    html[data-theme="light"] .layer-3 {
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="light"] .stack-layer.is-selected,
+    html[data-theme="light"] .fsm-state.is-active {
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-theme="light"] .archify-shell,
+    html[data-theme="light"] .fsm-diagram-shell,
+    html[data-theme="light"] .video-stage {
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    html[data-theme="light"] .video-frame {
+      background: #e8edf3;
+    }
+
+    html[data-theme="light"] .video-placeholder {
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9), rgba(226, 232, 240, 0.98));
+    }
+
+    html[data-theme="light"] .data-table td { border-bottom-color: rgba(15, 23, 42, 0.08); }
+
+    html[data-theme="light"] .notes-drawer {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.18);
+    }
+
+    html[data-theme="light"] .overview-overlay { background: rgba(244, 246, 250, 0.96); }
+    html[data-theme="light"] .overview-card:hover,
+    html[data-theme="light"] .overview-card.is-current,
+    html[data-theme="light"] .btn-chip:hover,
+    html[data-theme="light"] .btn-chip.is-active,
+    html[data-theme="light"] .fsm-state.is-active {
+      background: rgba(14, 116, 144, 0.08);
+    }
+
+    /* Inline SVG diagrams: text and shapes drawn for the dark theme */
+    html[data-theme="light"] svg [fill="#f1f5f9"] { fill: var(--text-primary); }
+    html[data-theme="light"] svg [fill="#cbd5e1"] { fill: var(--text-secondary); }
+    html[data-theme="light"] svg [fill="#94a3b8"] { fill: var(--text-muted); }
+    html[data-theme="light"] svg [fill="#67e8f9"],
+    html[data-theme="light"] svg [fill="#22d3ee"] { fill: #0e7490; }
+    html[data-theme="light"] svg [fill="#6ee7b7"],
+    html[data-theme="light"] svg [fill="#34d399"] { fill: #047857; }
+    html[data-theme="light"] svg [fill="#fde68a"],
+    html[data-theme="light"] svg [fill="#fbbf24"] { fill: #b45309; }
+    html[data-theme="light"] svg [fill="#fda4af"],
+    html[data-theme="light"] svg [fill="#fb7185"] { fill: #be123c; }
+    html[data-theme="light"] svg [fill="#c7d2fe"],
+    html[data-theme="light"] svg [fill="#818cf8"] { fill: #4338ca; }
+    html[data-theme="light"] svg [fill="#c4b5fd"],
+    html[data-theme="light"] svg [fill="#a78bfa"] { fill: #6d28d9; }
+
+    html[data-theme="light"] svg [fill^="rgba(15,23,42"] { fill: rgba(255, 255, 255, 0.95); }
+    html[data-theme="light"] svg [fill^="rgba(30,41,59"] { fill: #f1f5f9; }
+    html[data-theme="light"] svg [fill^="rgba(8,51,68"] { fill: rgba(14, 116, 144, 0.1); }
+    html[data-theme="light"] svg [fill^="rgba(6,78,59"] { fill: rgba(4, 120, 87, 0.1); }
+    html[data-theme="light"] svg [fill^="rgba(49,46,129"] { fill: rgba(67, 56, 202, 0.1); }
+    html[data-theme="light"] svg [fill^="rgba(76,29,149"] { fill: rgba(109, 40, 217, 0.1); }
+    html[data-theme="light"] svg [fill^="rgba(136,19,55"] { fill: rgba(190, 18, 60, 0.1); }
+    html[data-theme="light"] svg [fill^="rgba(120,53,15"] { fill: rgba(180, 83, 9, 0.12); }
+
+    html[data-theme="light"] svg [stroke="#22d3ee"] { stroke: #0891b2; }
+    html[data-theme="light"] svg [stroke="#34d399"] { stroke: #059669; }
+    html[data-theme="light"] svg [stroke="#fbbf24"] { stroke: #d97706; }
+    html[data-theme="light"] svg [stroke="#fb7185"] { stroke: #e11d48; }
+    html[data-theme="light"] svg [stroke="#818cf8"] { stroke: #6366f1; }
+    html[data-theme="light"] svg [stroke="#a78bfa"] { stroke: #7c3aed; }
+    html[data-theme="light"] svg [stroke="#94a3b8"] { stroke: #64748b; }
+
+    /* Interactive state rules come after the remaps so they still win */
+    html[data-theme="light"] .fsm-svg-node.is-active rect {
+      stroke: #0891b2;
+      fill: rgba(14, 116, 144, 0.16);
+    }
+
+    html[data-theme="light"] .fsm-svg-node[data-state="CANCELADA"].is-active rect {
+      stroke: #e11d48;
+      fill: rgba(190, 18, 60, 0.14);
+    }
+
+    html[data-theme="light"] .fsm-svg-node[data-state="CONSOLIDADA"].is-active rect {
+      stroke: #059669;
+      fill: rgba(4, 120, 87, 0.16);
+    }
+
+    html[data-theme="light"] .arch-node.is-selected rect.node-box {
+      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.18));
     }
 
     /* Responsive adjustments */
@@ -2042,7 +2296,8 @@
         </div>
         <div style="display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); gap:18px; align-items:start;">
           <div class="panel" style="padding:10px; min-width:0;">
-            <img src="./diagramas/qa-azure.png" alt="Servicios del entorno de QA en Azure: Traefik, SPA Angular, API Spring Boot, content-manager, procesador, GitLab CE y PostgreSQL 16, con Entra ID y Resend fuera de la VM" style="display:block; width:100%; height:auto; border-radius:8px;" />
+            <img class="only-light" src="./diagramas/qa-azure-light.png" alt="Servicios del entorno de QA en Azure: Traefik, SPA Angular, API Spring Boot, content-manager, procesador, GitLab CE y PostgreSQL 16, con Entra ID y Resend fuera de la VM" style="display:block; width:100%; height:auto; border-radius:8px;" />
+            <img class="only-dark" src="./diagramas/qa-azure.png" alt="Servicios del entorno de QA en Azure: Traefik, SPA Angular, API Spring Boot, content-manager, procesador, GitLab CE y PostgreSQL 16, con Entra ID y Resend fuera de la VM" style="display:block; width:100%; height:auto; border-radius:8px;" />
           </div>
           <div style="display:flex; flex-direction:column; gap:12px;">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -2166,10 +2421,14 @@
   </aside>
 
   <div class="overview-overlay" id="overview-overlay" aria-label="Vista general de diapositivas">
-    <div style="max-width:1220px; margin:0 auto; display:flex; justify-content:space-between; align-items:center;">
-      <h2>Mapa de la presentación (18 slides)</h2>
-      <button class="btn-icon" id="close-overview" type="button">Cerrar (G)</button>
+    <div class="overview-head">
+      <h2 id="overview-title">Mapa de la presentación</h2>
+      <div class="overview-head-actions">
+        <button class="btn-icon" id="show-all-slides" type="button">Mostrar todas</button>
+        <button class="btn-icon" id="close-overview" type="button">Cerrar (G)</button>
+      </div>
     </div>
+    <p class="overview-hint">Oculta las diapositivas que no vas a presentar; la navegación las salta. La selección se guarda en este navegador.</p>
     <div class="overview-grid" id="overview-grid"></div>
   </div>
 
@@ -2179,11 +2438,13 @@
       <span><span class="kbd">G</span> Mapa</span>
       <span><span class="kbd">N</span> Notas</span>
       <span><span class="kbd">F</span> Pantalla completa</span>
+      <span><span class="kbd">T</span> Tema</span>
     </div>
     <div class="nav-controls">
       <button class="btn-icon" id="btn-prev" type="button" aria-label="Diapositiva anterior">←</button>
       <button class="btn-icon" id="btn-overview" type="button">Mapa</button>
       <button class="btn-icon" id="btn-notes" type="button">Notas</button>
+      <button class="btn-icon" id="btn-theme" type="button" aria-label="Cambiar a tema claro" title="Cambiar a tema claro (T)">☀</button>
       <button class="btn-icon" id="btn-fs" type="button" aria-label="Pantalla completa">⛶</button>
       <button class="btn-icon" id="btn-next" type="button" aria-label="Siguiente diapositiva">→</button>
     </div>
@@ -2206,30 +2467,141 @@
       const overviewOverlay = document.getElementById('overview-overlay');
       const overviewGrid = document.getElementById('overview-grid');
 
+      const overviewTitle = document.getElementById('overview-title');
+      const showAllBtn = document.getElementById('show-all-slides');
+      const themeBtn = document.getElementById('btn-theme');
+      const HIDDEN_KEY = 'tesishub-deck-hidden-slides';
+      const THEME_KEY = 'tesishub-deck-theme';
+
       function pad(n) {
         return String(n).padStart(2, '0');
       }
 
+      function slideKey(idx) {
+        return slides[idx].dataset.title || 'slide-' + (idx + 1);
+      }
+
+      let hiddenSlides = new Set();
+      try {
+        const stored = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+        if (Array.isArray(stored)) {
+          const known = new Set(slides.map((_, idx) => slideKey(idx)));
+          hiddenSlides = new Set(stored.filter((key) => known.has(key)));
+        }
+      } catch (e) {
+        hiddenSlides = new Set();
+      }
+      if (hiddenSlides.size >= total) hiddenSlides.clear();
+
+      function isHidden(idx) {
+        return hiddenSlides.has(slideKey(idx));
+      }
+
+      function visibleIndexes() {
+        return slides.map((_, idx) => idx).filter((idx) => !isHidden(idx));
+      }
+
+      function saveHidden() {
+        try {
+          localStorage.setItem(HIDDEN_KEY, JSON.stringify(Array.from(hiddenSlides)));
+        } catch (e) {
+          /* storage unavailable: the choice lasts until reload */
+        }
+      }
+
+      function step(direction) {
+        for (let idx = current + direction; idx >= 0 && idx < total; idx += direction) {
+          if (!isHidden(idx)) {
+            goTo(idx);
+            return;
+          }
+        }
+      }
+
+      function setHidden(idx, hide) {
+        const key = slideKey(idx);
+        if (hide) {
+          if (visibleIndexes().length <= 1) return;
+          hiddenSlides.add(key);
+        } else {
+          hiddenSlides.delete(key);
+        }
+        saveHidden();
+        goTo(current);
+        if (!overviewOverlay.classList.contains('is-open')) renderOverview();
+        const toggle = overviewGrid.querySelectorAll('.ov-toggle')[idx];
+        if (toggle) toggle.focus();
+      }
+
+      function applyTheme(theme, persist) {
+        const light = theme === 'light';
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+        const label = light ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro';
+        themeBtn.textContent = light ? '☾' : '☀';
+        themeBtn.setAttribute('aria-label', label);
+        themeBtn.title = label + ' (T)';
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, light ? 'light' : 'dark');
+          } catch (e) {
+            /* storage unavailable */
+          }
+        }
+        if (window.__set3DTheme) window.__set3DTheme(light ? 'light' : 'dark');
+      }
+
+      function toggleTheme() {
+        applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
+      }
+
       function renderOverview() {
+        const visibleCount = visibleIndexes().length;
+        overviewTitle.textContent =
+          visibleCount === total
+            ? `Mapa de la presentación (${total} diapositivas)`
+            : `Mapa de la presentación (${visibleCount} de ${total} visibles)`;
+        showAllBtn.disabled = visibleCount === total;
         overviewGrid.innerHTML = '';
         slides.forEach((s, idx) => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'overview-card' + (idx === current ? ' is-current' : '');
-          card.innerHTML = `
-            <div class="ov-num">${pad(idx + 1)} · ${s.dataset.section || ''}</div>
-            <div class="ov-title">${s.dataset.title || 'Slide ' + (idx + 1)}</div>
+          const hidden = isHidden(idx);
+          const title = s.dataset.title || 'Diapositiva ' + (idx + 1);
+          const card = document.createElement('div');
+          card.className =
+            'overview-card' + (idx === current ? ' is-current' : '') + (hidden ? ' is-hidden' : '');
+
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.className = 'ov-open';
+          open.disabled = hidden;
+          open.innerHTML = `
+            <div class="ov-num">${pad(idx + 1)} · ${s.dataset.section || ''}${hidden ? ' · oculta' : ''}</div>
+            <div class="ov-title">${title}</div>
           `;
-          card.addEventListener('click', () => {
+          open.addEventListener('click', () => {
             goTo(idx);
             toggleOverview(false);
           });
+
+          const toggle = document.createElement('button');
+          toggle.type = 'button';
+          toggle.className = 'ov-toggle';
+          toggle.textContent = hidden ? 'Mostrar' : 'Ocultar';
+          toggle.setAttribute('aria-label', `${hidden ? 'Mostrar' : 'Ocultar'} la diapositiva ${idx + 1}: ${title}`);
+          toggle.disabled = !hidden && visibleCount <= 1;
+          toggle.addEventListener('click', () => setHidden(idx, !hidden));
+
+          card.append(open, toggle);
           overviewGrid.appendChild(card);
         });
       }
 
       function goTo(index) {
-        const next = Math.max(0, Math.min(total - 1, index));
+        let next = Math.max(0, Math.min(total - 1, index));
+        if (isHidden(next)) {
+          const visible = visibleIndexes();
+          const after = visible.find((idx) => idx > next);
+          next = after !== undefined ? after : visible[visible.length - 1];
+        }
         current = next;
 
         slides.forEach((s, idx) => {
@@ -2242,15 +2614,18 @@
           }
         });
 
-        const pct = ((current + 1) / total) * 100;
+        const visible = visibleIndexes();
+        const position = visible.indexOf(current) + 1;
+        const pct = (position / visible.length) * 100;
         progressFill.style.width = pct + '%';
-        progressTrack.setAttribute('aria-valuenow', String(current + 1));
-        slideCounter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        progressTrack.setAttribute('aria-valuemax', String(visible.length));
+        progressTrack.setAttribute('aria-valuenow', String(position));
+        slideCounter.textContent = `${pad(position)} / ${pad(visible.length)}`;
         sectionLabel.textContent = slides[current].dataset.section || '';
         notesBody.textContent = slides[current].dataset.notes || '';
 
         if (window.__update3DCamera) {
-          window.__update3DCamera(current, total);
+          window.__update3DCamera(position - 1, visible.length);
         }
         if (overviewOverlay.classList.contains('is-open')) {
           renderOverview();
@@ -2276,8 +2651,16 @@
         }
       }
 
-      document.getElementById('btn-prev').addEventListener('click', () => goTo(current - 1));
-      document.getElementById('btn-next').addEventListener('click', () => goTo(current + 1));
+      document.getElementById('btn-prev').addEventListener('click', () => step(-1));
+      document.getElementById('btn-next').addEventListener('click', () => step(1));
+      themeBtn.addEventListener('click', toggleTheme);
+      showAllBtn.addEventListener('click', () => {
+        hiddenSlides.clear();
+        saveHidden();
+        goTo(current);
+        renderOverview();
+      });
+      applyTheme(document.documentElement.dataset.theme, false);
       document.getElementById('btn-notes').addEventListener('click', () => toggleNotes());
       document.getElementById('close-notes').addEventListener('click', () => toggleNotes(false));
       document.getElementById('btn-overview').addEventListener('click', () => toggleOverview());
@@ -2285,10 +2668,13 @@
       document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
 
       document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') {
-          if (!overviewOverlay.classList.contains('is-open')) goTo(current + 1);
+          if (!overviewOverlay.classList.contains('is-open')) step(1);
         } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
-          if (!overviewOverlay.classList.contains('is-open')) goTo(current - 1);
+          if (!overviewOverlay.classList.contains('is-open')) step(-1);
+        } else if (e.key.toLowerCase() === 't') {
+          toggleTheme();
         } else if (e.key.toLowerCase() === 'g') {
           toggleOverview();
         } else if (e.key.toLowerCase() === 'n') {
@@ -2619,6 +3005,15 @@
         const lMat = new THREE.LineBasicMaterial({ color: 0x818cf8, transparent: true, opacity: 0.14 });
         group.add(new THREE.LineSegments(lGeo, lMat));
 
+        window.__set3DTheme = function (theme) {
+          const light = theme === 'light';
+          pMat.color.setHex(light ? 0x0e7490 : 0x22d3ee);
+          pMat.opacity = light ? 0.4 : 0.65;
+          lMat.color.setHex(light ? 0x4338ca : 0x818cf8);
+          lMat.opacity = light ? 0.12 : 0.14;
+        };
+        window.__set3DTheme(document.documentElement.dataset.theme);
+
         let targetRotY = 0;
         let targetRotX = 0;
         let mouseX = 0;
@@ -2650,7 +3045,7 @@
         animate();
       })();
 
-      goTo(0);
+      goTo(visibleIndexes()[0]);
     })();
   </script>
 </body>
