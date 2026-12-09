@@ -1359,6 +1359,50 @@
     .viz-art .vz-s-rose { stroke: var(--accent-rose); }
     .viz-art .vz-tint-rose { fill: color-mix(in srgb, var(--accent-rose) 14%, transparent); }
 
+    .viz-card {
+      position: relative;
+    }
+
+    .viz-card-open {
+      all: unset;
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      cursor: pointer;
+    }
+
+    .viz-card-open svg {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      color: var(--text-muted);
+      opacity: 0.55;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .viz-card:hover .viz-card-open svg,
+    .viz-card-open:focus-visible svg {
+      opacity: 1;
+      color: var(--accent-cyan);
+    }
+
+    .viz-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .viz-card-open:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .viz-art .vz-fx-f1f5f9 { fill: #f1f5f9; }
+    .viz-art .vz-fx-94a3b8 { fill: #94a3b8; }
+    .viz-art .vz-fx-c4b5fd { fill: #c4b5fd; }
+    .viz-art .vz-code { fill: #0b1220; stroke: rgba(148, 163, 184, 0.25); }
+    .viz-art .vz-pbar-green { fill: rgba(4, 120, 87, 0.45); }
+    .viz-art .vz-s-white { stroke: #ffffff; }
+    .viz-art .vz-s-emerald-fixed { stroke: #059669; }
+
     html[data-theme="light"] .viz-dialog {
       box-shadow: 0 30px 80px rgba(15, 23, 42, 0.22);
     }
@@ -1562,33 +1606,37 @@
           <p class="lead">Cómo viaja un manuscrito desde la carga del tesista hasta la consolidación formal del asesor.</p>
         </div>
         <div class="grid-4">
-          <div class="panel panel-accent-indigo">
+          <div class="panel panel-accent-indigo viz-card">
             <span class="tag tag-indigo">1. Carga y Validación</span>
             <h3 style="margin-top:10px;">Iteración <code>.zip</code> / <code>.tex</code></h3>
             <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;">
               El autor crea un Espacio de Trabajo y abre una Propuesta de Cambio. El Módulo 1 valida formato, tamaño y seguridad anti-zip-bomb.
             </p>
+            <button type="button" class="viz-card-open" data-viz="dlg-carga" aria-haspopup="dialog" aria-label="Ver ilustración: Carga y validación"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           </div>
-          <div class="panel panel-accent-cyan">
+          <div class="panel panel-accent-cyan viz-card">
             <span class="tag tag-cyan">2. Normalización MDX</span>
             <h3 style="margin-top:10px;">Formato canónico</h3>
             <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;">
               El Módulo 2 versiona la rama y convierte <code>.tex</code>/<code>.docx</code> a un <code>.mdx</code> único con advertencias de conversión.
             </p>
+            <button type="button" class="viz-card-open" data-viz="dlg-mdx" aria-haspopup="dialog" aria-label="Ver ilustración: Normalización MDX"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           </div>
-          <div class="panel panel-accent-emerald">
+          <div class="panel panel-accent-emerald viz-card">
             <span class="tag tag-emerald">3. Revisión Dual</span>
             <h3 style="margin-top:10px;">IA Local + Asesor</h3>
             <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;">
               El Agente IA (<code>origen = IA</code>) y el Asesor (<code>origen = HUMANO</code>) anclan comentarios por ruta, línea, columna y cita.
             </p>
+            <button type="button" class="viz-card-open" data-viz="dlg-dual" aria-haspopup="dialog" aria-label="Ver ilustración: Revisión dual"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           </div>
-          <div class="panel panel-accent-amber">
+          <div class="panel panel-accent-amber viz-card">
             <span class="tag tag-amber">4. Dictamen y Merge</span>
             <h3 style="margin-top:10px;">Consolidación</h3>
             <p style="color:var(--text-secondary); font-size:0.88rem; margin-top:6px;">
               Con 0 comentarios <code>ACTIVO</code> y aprobación formal, se fusiona <em>fast-forward only</em> a la línea base.
             </p>
+            <button type="button" class="viz-card-open" data-viz="dlg-dictamen" aria-haspopup="dialog" aria-label="Ver ilustración: Dictamen y merge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           </div>
         </div>
         <div class="panel" style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
@@ -2596,6 +2644,8 @@
       <marker id="vz-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-muted" d="M0 0L10 5L0 10z"/></marker>
       <marker id="vz-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-rose" d="M0 0L10 5L0 10z"/></marker>
       <marker id="vz-arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-cyan" d="M0 0L10 5L0 10z"/></marker>
+      <marker id="vz-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-indigo" d="M0 0L10 5L0 10z"/></marker>
+      <marker id="vz-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-amber" d="M0 0L10 5L0 10z"/></marker>
       <marker id="vz-arr-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vz-f-emerald" d="M0 0L10 5L0 10z"/></marker>
     </defs>
   </svg>
@@ -2805,6 +2855,110 @@
         <rect class="vz-tint-rose" x="500" y="212" width="196" height="54" rx="10"/><text class="vz-f-rose" x="514" y="235" font-size="13" font-weight="600">Invalidada</text><text class="vz-t2" x="514" y="253" font-size="12">su base ya no es la última</text>
       </svg>
       <p class="viz-caption">Solo se fusiona por fast-forward: al entrar la propuesta A, la B queda desactualizada y debe actualizarse antes de volver a revisión.</p>
+    </div>
+  </dialog>
+
+  <!-- Slide 4 illustrations -->
+  <dialog class="viz-dialog" id="dlg-carga" aria-labelledby="dlg-carga-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-indigo">1 · Carga y validación</div>
+        <h3 id="dlg-carga-title">Sincronización desde el escritorio</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: escritorio de Windows con la carpeta tesis-tex y el widget de TesisHub; la carpeta se sincroniza con el proyecto en los servidores de la UATx, que valida formato, tamaño y seguridad del .zip.">
+        <defs><linearGradient id="vz-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a8c"/><stop offset="0.55" stop-color="#1d6fd8"/><stop offset="1" stop-color="#8ec5ff"/></linearGradient><radialGradient id="vz-bloom" cx="0.62" cy="0.62" r="0.5"><stop offset="0" stop-color="#cfe6ff" stop-opacity="0.9"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></radialGradient><clipPath id="vz-screen"><rect x="16" y="20" width="420" height="286" rx="6"/></clipPath></defs>
+        <rect class="vz-panel" x="8" y="12" width="436" height="302" rx="12"/><path class="vz-s-muted" d="M226 314V334M176 340H276" stroke-width="5" stroke-linecap="round"/><g clip-path="url(#vz-screen)"><rect x="16" y="20" width="420" height="286" fill="url(#vz-wall)"/><ellipse cx="300" cy="190" rx="190" ry="140" fill="url(#vz-bloom)"/><rect x="16" y="278" width="420" height="28" fill="rgba(240,244,250,0.88)"/><g transform="translate(170 284)"><rect x="0" y="0" width="7" height="7" fill="#0a64d6"/><rect x="8" y="0" width="7" height="7" fill="#0a64d6"/><rect x="0" y="8" width="7" height="7" fill="#0a64d6"/><rect x="8" y="8" width="7" height="7" fill="#0a64d6"/><rect x="24" y="1" width="54" height="13" rx="6.5" fill="#ffffff" stroke="#cbd5e1"/><rect x="86" y="1" width="13" height="13" rx="3" fill="#f2b632"/><rect x="105" y="1" width="13" height="13" rx="3" fill="#0f6cbd"/></g><image href="./iconos/tauri.svg" x="364" y="284" width="15" height="15"/><text x="424" y="296" fill="#0f172a" font-size="9.5" text-anchor="end">10:42</text></g>
+        <g><path d="M38 52h18l6 6h26a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V56a4 4 0 0 1 4-4z" fill="#f6c443"/><path d="M34 66h58v28a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4z" fill="#fcd96a"/><circle cx="88" cy="94" r="11" fill="#16a34a" stroke="#ffffff" stroke-width="2"/><g class="vz-s-white" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M82.6 92.875A5.625 5.625 0 0 1 92.86 90.625"/><path d="M90.46 89.35L92.86 90.625L92.485 93.25"/><path d="M93.4 95.125A5.625 5.625 0 0 1 83.14 97.375"/><path d="M85.54 98.65L83.14 97.375L83.515 94.75"/></g><text x="63" y="118" fill="#ffffff" font-size="11.5" font-weight="600" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,0,0,0.35)" stroke-width="2">tesis-tex</text></g><g opacity="0.95"><path d="M52 150h22l-2 30H54z" fill="#e2e8f0" stroke="#94a3b8"/><path d="M49 150h28" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/><text x="63" y="200" fill="#ffffff" font-size="10.5" text-anchor="middle" style="paint-order:stroke" stroke="rgba(0,0,0,0.35)" stroke-width="2">Papelera</text></g>
+        <g><rect x="250" y="96" width="178" height="176" rx="10" fill="#ffffff" stroke="rgba(15,23,42,0.18)"/><path d="M250 106a10 10 0 0 1 10-10h158a10 10 0 0 1 10 10v20H250z" class="vz-fx-f1f5f9"/><image href="./iconos/tauri.svg" x="260" y="103" width="14" height="14"/><text class="vz-ink" x="280" y="115" font-size="11" font-weight="700">TesisHub</text><text class="vz-ink2" x="418" y="115" font-size="11" text-anchor="end">— ✕</text><text class="vz-ink2" x="262" y="146" font-size="9.5">Proyecto</text><text class="vz-ink" x="262" y="160" font-size="11.5" font-weight="600">Mi tesis de maestría</text><rect x="262" y="170" width="154" height="30" rx="6" fill="#f8fafc" stroke="#e2e8f0"/><path d="M270 179h6l2 2h8v10h-16z" fill="#f6c443"/><text class="vz-ink vz-mono" x="292" y="189" font-size="10">tesis-tex</text><g class="vz-s-emerald-fixed" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M396.96 183.95A5.25 5.25 0 0 1 406.536 181.85"/><path d="M404.296 180.66L406.536 181.85L406.186 184.3"/><path d="M407.04 186.05A5.25 5.25 0 0 1 397.464 188.15"/><path d="M399.704 189.34L397.464 188.15L397.814 185.7"/></g><circle cx="266" cy="214" r="3.5" fill="#16a34a"/><text class="vz-ink2" x="274" y="217" font-size="9.5">Sincronizado · hace 1 min</text><rect x="262" y="230" width="154" height="28" rx="6" fill="#0e7490"/><text x="339" y="248" fill="#ffffff" font-size="10.5" font-weight="600" text-anchor="middle">Enviar iteración</text></g>
+        <path class="vz-s-cyan vz-line vz-dash" d="M452 166H524" marker-start="url(#vz-arr-cyan)" marker-end="url(#vz-arr-cyan)"/><circle class="vz-bg vz-s-cyan" cx="488" cy="166" r="21" stroke-width="2"/><g class="vz-s-cyan" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M478.64 164.05A9.75 9.75 0 0 1 496.424 160.15"/><path d="M492.26399999999995 157.94L496.424 160.15L495.774 164.7"/><path d="M497.36 167.95A9.75 9.75 0 0 1 479.576 171.85"/><path d="M483.73600000000005 174.06L479.576 171.85L480.226 167.3"/></g><text class="vz-f-cyan" x="488" y="206" font-size="12" text-anchor="middle">sincroniza</text>
+        <rect class="vz-panel" x="536" y="16" width="176" height="328" rx="12"/><image href="./escudo_uat.svg" x="603" y="28" width="42" height="48"/><text class="vz-t" x="624" y="96" font-size="13" font-weight="600" text-anchor="middle">Servidores UATx</text><g transform="translate(560 108)"><rect class="vz-panel-strong" x="0" y="0" width="38" height="44" rx="4"/><rect class="vz-bar-strong" x="6" y="7" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="30" cy="9" r="2"/><rect class="vz-bar-strong" x="6" y="19" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="30" cy="21" r="2"/><rect class="vz-bar-strong" x="6" y="31" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="30" cy="33" r="2"/><rect class="vz-panel-strong" x="44" y="0" width="38" height="44" rx="4"/><rect class="vz-bar-strong" x="50" y="7" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="74" cy="9" r="2"/><rect class="vz-bar-strong" x="50" y="19" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="74" cy="21" r="2"/><rect class="vz-bar-strong" x="50" y="31" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="74" cy="33" r="2"/><rect class="vz-panel-strong" x="88" y="0" width="38" height="44" rx="4"/><rect class="vz-bar-strong" x="94" y="7" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="118" cy="9" r="2"/><rect class="vz-bar-strong" x="94" y="19" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="118" cy="21" r="2"/><rect class="vz-bar-strong" x="94" y="31" width="16" height="4" rx="2"/><circle class="vz-f-emerald" cx="118" cy="33" r="2"/></g><rect class="vz-panel-strong vz-s-cyan" x="550" y="168" width="148" height="62" rx="8" stroke-width="1.4"/><text class="vz-t" x="562" y="190" font-size="12" font-weight="600">Proyecto TesisHub</text><text class="vz-t2" x="562" y="207" font-size="11">Propuesta de cambio</text><text class="vz-tm vz-mono" x="562" y="222" font-size="10">iteración 3 · .zip</text><circle class="vz-f-emerald" cx="564" cy="254" r="8"/><path class="vz-s-on-accent" d="M560.64 254.16l2.4 2.4 4.4 -4.8" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="580" y="258" font-size="12">Formato</text><circle class="vz-f-emerald" cx="564" cy="280" r="8"/><path class="vz-s-on-accent" d="M560.64 280.16l2.4 2.4 4.4 -4.8" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="580" y="284" font-size="12">Tamaño</text><circle class="vz-f-emerald" cx="564" cy="306" r="8"/><path class="vz-s-on-accent" d="M560.64 306.16l2.4 2.4 4.4 -4.8" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="580" y="310" font-size="12">Seguridad del .zip</text>
+      </svg>
+      <p class="viz-caption">El widget sincroniza la carpeta local <code>tesis-tex</code> con el proyecto en los servidores de la UATx; cada iteración se valida en formato, tamaño y seguridad.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-mdx" aria-labelledby="dlg-mdx-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">2 · Normalización MDX</div>
+        <h3 id="dlg-mdx-title">Un formato común: MDX</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: archivos .tex y .docx entran al Módulo 2, que los convierte en MDX; un documento partido muestra a la izquierda el código MDX y a la derecha la misma portada renderizada.">
+        <rect class="vz-paper" x="12" y="64" width="112" height="70" rx="10"/><image href="./iconos/latex.svg" x="22" y="78" width="54" height="40"/><text class="vz-ink vz-mono" x="112" y="104" font-size="12" font-weight="600" text-anchor="end">.tex</text><rect class="vz-paper" x="12" y="210" width="112" height="70" rx="10"/><image href="./iconos/microsoft-word.svg" x="24" y="226" width="38" height="38"/><text class="vz-ink vz-mono" x="112" y="250" font-size="12" font-weight="600" text-anchor="end">.docx*</text>
+        <path class="vz-s-muted vz-line" d="M126 99C150 99 140 160 160 168" marker-end="url(#vz-arr)"/><path class="vz-s-muted vz-line" d="M126 245C150 245 140 196 160 188" marker-end="url(#vz-arr)"/>
+        <rect class="vz-panel vz-s-indigo" x="166" y="122" width="104" height="112" rx="12" stroke-width="1.6"/><g class="vz-s-indigo" fill="none" stroke-width="2" stroke-linecap="round" transform="translate(204 134)"><circle cx="14" cy="14" r="5"/><path d="M14 2v4M14 22v4M2 14h4M22 14h4M5.5 5.5l2.8 2.8M19.7 19.7l2.8 2.8M5.5 22.5l2.8-2.8M19.7 8.3l2.8-2.8"/></g><text class="vz-t" x="218" y="186" font-size="13.5" font-weight="600" text-anchor="middle">Módulo 2</text><text class="vz-t2" x="218" y="203" font-size="11.5" text-anchor="middle">conversión</text><text class="vz-t2" x="218" y="218" font-size="11.5" text-anchor="middle">estandarizada</text><path class="vz-s-indigo vz-line" d="M272 178H298" marker-end="url(#vz-arr-indigo)"/>
+        <path class="vz-code" d="M304 30H503 L503 30 L513 42 L503 54 L513 66 L503 78 L513 90 L503 102 L513 114 L503 126 L513 138 L503 150 L513 162 L503 174 L513 186 L503 198 L513 210 L503 222 L513 234 L503 246 L513 258 L503 270 L513 282 L503 294 L513 306 L503 318 L513 330 L304 334Z"/>
+        <path class="vz-paper" d="M517 30 H708V334H527 L527 330 L517 318 L527 306 L517 294 L527 282 L517 270 L527 258 L517 246 L527 234 L517 222 L527 210 L517 198 L527 186 L517 174 L527 162 L517 150 L527 138 L517 126 L527 114 L517 102 L527 90 L517 78 L527 66 L517 54 L527 42 L517 30Z"/>
+        <text class="vz-tm vz-mono" x="314" y="22" font-size="10.5">código .mdx</text><text class="vz-tm" x="700" y="22" font-size="10.5" text-anchor="end">vista en la plataforma</text>
+        <text x="330" y="58" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">1</text>
+        <text x="338" y="58" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan class="vz-fx-94a3b8">---</tspan></text>
+        <text x="330" y="78" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">2</text>
+        <text x="338" y="78" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan fill="#7dd3fc">titulo</tspan>: Título de la tesis</text>
+        <text x="330" y="98" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">3</text>
+        <text x="338" y="98" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan fill="#7dd3fc">autor</tspan>: Nombre del tesista</text>
+        <text x="330" y="118" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">4</text>
+        <text x="338" y="118" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan class="vz-fx-94a3b8">---</tspan></text>
+        <text x="330" y="138" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">5</text>
+        <text x="330" y="158" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">6</text>
+        <text x="338" y="158" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan fill="#f9a8d4">&lt;Portada</tspan> <tspan fill="#fcd34d">escudo</tspan>=<tspan fill="#86efac">"uatx"</tspan> <tspan fill="#f9a8d4">/&gt;</tspan></text>
+        <text x="330" y="178" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">7</text>
+        <text x="330" y="198" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">8</text>
+        <text x="338" y="198" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve"><tspan class="vz-fx-c4b5fd"># Introducción</tspan></text>
+        <text x="330" y="218" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">9</text>
+        <text x="338" y="218" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve">El presente trabajo</text>
+        <text x="330" y="238" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">10</text>
+        <text x="338" y="238" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve">propone una plataforma</text>
+        <text x="330" y="258" fill="#64748b" font-size="10" text-anchor="end" class="vz-mono">11</text>
+        <text x="338" y="258" fill="#e2e8f0" font-size="10" class="vz-mono" xml:space="preserve">de revisión académica…</text>
+        <image href="./escudo_uat.svg" x="595.0" y="44" width="34.0" height="40.0"/><text class="vz-ink" x="612" y="98.0" font-size="7.4" font-weight="700" text-anchor="middle" letter-spacing="0.4">UNIVERSIDAD AUTÓNOMA DE TLAXCALA</text><path d="M542.0 106.0H682.0" stroke="#0e7490" stroke-width="1"/><text class="vz-ink vz-display" x="612" y="128.0" font-size="13.0" font-weight="700" text-anchor="middle">Título de la tesis</text><text class="vz-ink2" x="612" y="144.0" font-size="7.5" text-anchor="middle">Nombre del tesista</text>
+        <text class="vz-ink vz-display" x="534" y="186" font-size="12" font-weight="700">Introducción</text><rect class="vz-pbar" x="534" y="196" width="160" height="5" rx="2"/><rect class="vz-pbar" x="534" y="208" width="150" height="5" rx="2"/><rect class="vz-pbar" x="534" y="220" width="162" height="5" rx="2"/><rect class="vz-pbar" x="534" y="232" width="120" height="5" rx="2"/><rect class="vz-pbar" x="534" y="244" width="158" height="5" rx="2"/><rect class="vz-pbar" x="534" y="256" width="140" height="5" rx="2"/><rect class="vz-pbar" x="534" y="268" width="90" height="5" rx="2"/>
+        <rect x="532" y="290" width="164" height="30" rx="6" fill="rgba(14,116,144,0.08)" stroke="rgba(14,116,144,0.35)"/><text x="614" y="309" fill="#0e7490" font-size="10" font-weight="600" text-anchor="middle">Sin código: lectura humana</text>
+        <text class="vz-tm" x="12" y="330" font-size="11">* .docx: después del MVP;</text><text class="vz-tm" x="12" y="345" font-size="11">el MVP acepta LaTeX.</text>
+      </svg>
+      <p class="viz-caption">El Módulo 2 convierte <code>.tex</code> (y <code>.docx</code>, después del MVP) a un MDX estandarizado; la plataforma lo muestra renderizado, no como código.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-dual" aria-labelledby="dlg-dual-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-emerald">3 · Revisión dual</div>
+        <h3 id="dlg-dual-title">IA y asesor sobre el mismo texto</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: el Módulo 3 y el asesor revisan en paralelo el mismo documento; cada uno abre un hilo de conversación anclado a un fragmento resaltado del texto.">
+        <rect class="vz-panel vz-s-indigo" x="10" y="34" width="132" height="96" rx="12" stroke-width="1.6"/><g class="vz-s-indigo" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(62 46)"><rect x="6" y="4" width="16" height="16" rx="3"/><path d="M10 0v4M18 0v4M10 20v4M18 20v4M2 9h4M2 15h4M22 9h4M22 15h4M11 12h6"/></g><text class="vz-t" x="76" y="96" font-size="13.5" font-weight="600" text-anchor="middle">Módulo 3</text><text class="vz-t2" x="76" y="113" font-size="11.5" text-anchor="middle">revisor IA local</text><rect class="vz-panel vz-s-amber" x="10" y="226" width="132" height="96" rx="12" stroke-width="1.6"/><g class="vz-s-amber" fill="none" stroke-width="2" stroke-linecap="round" transform="translate(62 238)"><circle cx="14" cy="6" r="5"/><path d="M4 24c0-6 4-10 10-10s10 4 10 10"/></g><text class="vz-t" x="76" y="288" font-size="13.5" font-weight="600" text-anchor="middle">Asesor</text><text class="vz-t2" x="76" y="305" font-size="11.5" text-anchor="middle">inspección humana</text><text class="vz-tm" x="76" y="182" font-size="12.5" font-style="italic" text-anchor="middle">en paralelo</text>
+        <path class="vz-s-indigo vz-line" d="M144 82C164 82 160 112 186 112" marker-end="url(#vz-arr-indigo)"/><path class="vz-s-amber vz-line" d="M144 274C164 274 160 232 186 232" marker-end="url(#vz-arr-amber)"/>
+        <rect class="vz-paper" x="192" y="20" width="250" height="322" rx="6"/><text class="vz-ink vz-display" x="210" y="50" font-size="13" font-weight="700">2. Marco teórico</text><rect class="vz-pbar" x="210" y="66" width="214" height="5" rx="2"/><rect class="vz-pbar" x="210" y="79" width="200" height="5" rx="2"/><rect class="vz-pbar" x="210" y="92" width="210" height="5" rx="2"/><rect x="206" y="102" width="222" height="20" rx="3" fill="rgba(99,102,241,0.18)"/><path d="M206 102v20" stroke="#6366f1" stroke-width="3"/><rect x="212" y="109" width="196" height="5" rx="2" fill="#64748b"/><rect class="vz-pbar" x="210" y="134" width="206" height="5" rx="2"/><rect class="vz-pbar" x="210" y="147" width="214" height="5" rx="2"/><rect class="vz-pbar" x="210" y="160" width="180" height="5" rx="2"/><rect class="vz-pbar" x="210" y="173" width="212" height="5" rx="2"/><rect class="vz-pbar" x="210" y="186" width="196" height="5" rx="2"/><rect class="vz-pbar" x="210" y="199" width="150" height="5" rx="2"/><rect x="206" y="222" width="222" height="20" rx="3" fill="rgba(245,158,11,0.22)"/><path d="M206 222v20" stroke="#d97706" stroke-width="3"/><rect x="212" y="229" width="170" height="5" rx="2" fill="#64748b"/><rect class="vz-pbar" x="210" y="254" width="214" height="5" rx="2"/><rect class="vz-pbar" x="210" y="267" width="200" height="5" rx="2"/><rect class="vz-pbar" x="210" y="280" width="208" height="5" rx="2"/><rect class="vz-pbar" x="210" y="293" width="186" height="5" rx="2"/><rect class="vz-pbar" x="210" y="306" width="120" height="5" rx="2"/>
+        <path class="vz-s-indigo vz-line vz-dash" d="M432 112H468"/><path class="vz-s-amber vz-line vz-dash" d="M432 232H468"/>
+        <rect class="vz-panel vz-s-indigo" x="470" y="62" width="240" height="98" rx="10" stroke-width="1.3"/><circle class="vz-f-indigo" cx="490" cy="84" r="10"/><text class="vz-on-accent" x="490" y="88" font-size="9.5" font-weight="700" text-anchor="middle">IA</text><text class="vz-t" x="506" y="88" font-size="12" font-weight="600">Módulo 3</text><rect class="vz-tint-indigo" x="651.4" y="77" width="48.599999999999994" height="17" rx="8.5"/><text class="vz-f-indigo vz-mono" x="675.7" y="89" font-size="9.5" font-weight="700" text-anchor="middle">ACTIVO</text><text class="vz-t2" x="482" y="114" font-size="12">Esta cita no aparece en la</text><text class="vz-t2" x="482" y="130" font-size="12">bibliografía.</text><text class="vz-tm" x="482" y="150" font-size="10.5">Responder · Resolver</text>
+        <rect class="vz-panel vz-s-amber" x="470" y="182" width="240" height="152" rx="10" stroke-width="1.3"/><circle class="vz-f-amber" cx="490" cy="204" r="10"/><text class="vz-on-accent" x="490" y="208" font-size="11" font-weight="700" text-anchor="middle">A</text><text class="vz-t" x="506" y="208" font-size="12" font-weight="600">Asesor</text><rect class="vz-tint-emerald" x="638.2" y="197" width="61.8" height="17" rx="8.5"/><text class="vz-f-emerald vz-mono" x="669.1" y="209" font-size="9.5" font-weight="700" text-anchor="middle">RESUELTO</text><text class="vz-t2" x="482" y="234" font-size="12">¿Puedes ampliar esta</text><text class="vz-t2" x="482" y="250" font-size="12">definición?</text><path class="vz-s-subtle" d="M486 262V318" stroke-width="2"/><circle class="vz-f-cyan" cx="506" cy="278" r="10"/><text class="vz-on-accent" x="506" y="282" font-size="11" font-weight="700" text-anchor="middle">T</text><text class="vz-t" x="522" y="282" font-size="12" font-weight="600">Tesista</text><text class="vz-t2" x="498" y="304" font-size="12">Ampliada en la iteración 4.</text><text class="vz-tm" x="498" y="322" font-size="10.5">hilo cerrado</text>
+      </svg>
+      <p class="viz-caption">El Módulo 3 revisa en paralelo con el asesor; ambos abren hilos de conversación anclados a fragmentos puntuales del texto.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-dictamen" aria-labelledby="dlg-dictamen-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-amber">4 · Dictamen y merge</div>
+        <h3 id="dlg-dictamen-title">Aprobación e incorporación</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: la iteración 4 lleva una palomita de aprobación del asesor, cumple dictamen favorable y 0 comentarios activos, y se fusiona por fast-forward al documento maestro.">
+        <rect class="vz-paper" x="40" y="36" width="190" height="252" rx="6"/><text class="vz-ink2 vz-mono" x="56" y="62" font-size="10">Propuesta de cambio</text><text class="vz-ink vz-display" x="56" y="82" font-size="14" font-weight="700">Iteración 4</text><rect class="vz-pbar" x="56" y="98" width="150" height="5" rx="2"/><rect class="vz-pbar" x="56" y="110" width="140" height="5" rx="2"/><rect class="vz-pbar" x="56" y="122" width="154" height="5" rx="2"/><rect class="vz-pbar" x="56" y="134" width="120" height="5" rx="2"/><rect class="vz-pbar" x="56" y="146" width="150" height="5" rx="2"/><rect class="vz-pbar" x="56" y="158" width="146" height="5" rx="2"/><rect class="vz-pbar" x="56" y="170" width="100" height="5" rx="2"/><rect class="vz-pbar" x="56" y="182" width="152" height="5" rx="2"/><rect class="vz-pbar" x="56" y="194" width="138" height="5" rx="2"/><rect class="vz-pbar" x="56" y="206" width="150" height="5" rx="2"/><rect class="vz-pbar" x="56" y="218" width="90" height="5" rx="2"/><rect class="vz-pbar" x="56" y="230" width="130" height="5" rx="2"/><rect class="vz-pbar" x="56" y="242" width="148" height="5" rx="2"/><circle class="vz-f-emerald" cx="222" cy="46" r="30"/><path class="vz-s-on-accent" d="M209.4 46.6l9.0 9.0 16.5 -18.0" fill="none" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-f-emerald" x="135" y="318" font-size="14" font-weight="700" text-anchor="middle">Aprobada por el asesor</text>
+        <rect class="vz-tint-emerald" x="264" y="96" width="190" height="34" rx="17"/><circle class="vz-f-emerald" cx="284" cy="113" r="9"/><path class="vz-s-on-accent" d="M280.22 113.18l2.6999999999999997 2.6999999999999997 4.95 -5.3999999999999995" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t" x="300" y="118" font-size="12.5" font-weight="600">Dictamen favorable</text><rect class="vz-tint-emerald" x="264" y="140" width="190" height="34" rx="17"/><circle class="vz-f-emerald" cx="284" cy="157" r="9"/><path class="vz-s-on-accent" d="M280.22 157.18l2.6999999999999997 2.6999999999999997 4.95 -5.3999999999999995" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t" x="300" y="162" font-size="12.5" font-weight="600">0 comentarios activos</text><path class="vz-s-emerald vz-line" d="M244 216H470" stroke-width="3" marker-end="url(#vz-arr-emerald)"/><text class="vz-f-emerald" x="358" y="206" font-size="12.5" font-weight="600" text-anchor="middle">fusión fast-forward</text>
+        <rect class="vz-paper" x="512" y="20" width="180" height="236" rx="6" opacity="0.55"/><rect class="vz-paper" x="500" y="30" width="180" height="236" rx="6" opacity="0.8"/><rect class="vz-paper" x="488" y="40" width="180" height="236" rx="6"/><g class="vz-s-cyan" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(502 54)"><path d="M5 1h10l5 5v15H5z"/><path d="M15 1v5h5"/></g><text class="vz-ink vz-display" x="530" y="72" font-size="13" font-weight="700">Documento maestro</text><rect class="vz-pbar" x="504" y="94" width="148" height="5" rx="2"/><rect class="vz-pbar" x="504" y="106" width="140" height="5" rx="2"/><rect class="vz-pbar" x="504" y="118" width="150" height="5" rx="2"/><rect class="vz-pbar" x="504" y="130" width="120" height="5" rx="2"/><rect class="vz-pbar" x="504" y="142" width="146" height="5" rx="2"/><rect class="vz-pbar" x="504" y="154" width="138" height="5" rx="2"/><rect x="498" y="166" width="160" height="56" rx="4" fill="rgba(5,150,105,0.12)"/><path d="M498 166v56" stroke="#059669" stroke-width="3"/><rect class="vz-pbar-green" x="506" y="176" width="140" height="5" rx="2"/><rect class="vz-pbar-green" x="506" y="188" width="132" height="5" rx="2"/><rect class="vz-pbar-green" x="506" y="200" width="144" height="5" rx="2"/><rect class="vz-pbar-green" x="506" y="212" width="100" height="5" rx="2"/><text x="652" y="246" fill="#047857" font-size="10.5" font-weight="600" text-anchor="end">+ iteración 4</text>
+        <path class="vz-s-cyan" d="M480 316H700" stroke-width="3" stroke-linecap="round"/><text class="vz-f-cyan vz-mono" x="480" y="300" font-size="11" font-weight="600">main</text><circle class="vz-bg vz-s-cyan" cx="520" cy="316" r="7" stroke-width="2.5"/><circle class="vz-bg vz-s-cyan" cx="570" cy="316" r="7" stroke-width="2.5"/><circle class="vz-bg vz-s-cyan" cx="620" cy="316" r="7" stroke-width="2.5"/><circle class="vz-bg vz-s-emerald" cx="676" cy="316" r="11" stroke-width="3"/><circle class="vz-f-emerald" cx="676" cy="316" r="5"/><text class="vz-tm vz-mono" x="676" y="345" font-size="10" text-anchor="middle">it. 4</text>
+      </svg>
+      <p class="viz-caption">Con el dictamen favorable y 0 comentarios activos, la iteración se fusiona por fast-forward al documento maestro.</p>
     </div>
   </dialog>
 
