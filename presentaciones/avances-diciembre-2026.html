@@ -1985,7 +1985,7 @@
     </section>
 
     <!-- SLIDE 8: EJE 2 — GIT WORKTREES & ISOLATION -->
-    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Aislamiento con Git Worktrees" data-notes="Tiempo sugerido: 1 min. Explica la ingeniería práctica detrás del entorno: cómo evitar que Maker, Checker y el IDE del humano se pisen los archivos y por qué los worktrees habilitan paralelismo real entre agentes.">
+    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Aislamiento con Git Worktrees" data-hidden-default data-notes="Tiempo sugerido: 1 min. Explica la ingeniería práctica detrás del entorno: cómo evitar que Maker, Checker y el IDE del humano se pisen los archivos y por qué los worktrees habilitan paralelismo real entre agentes.">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Aislamiento físico con Git Worktrees</h2>
@@ -2027,7 +2027,7 @@
     </section>
 
     <!-- SLIDE 9: EJE 2 — AUDITORÍA EMPÍRICA -->
-    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Auditoría Empírica Guiada por Pruebas" data-notes="Tiempo sugerido: 1 min. Destaca cómo combatimos las alucinaciones de revisión de código: ningún comentario de bug es válido sin un test que lo reproduzca fallando.">
+    <section class="slide" data-section="Eje 2: Desarrollo" data-title="Auditoría Empírica Guiada por Pruebas" data-hidden-default data-notes="Tiempo sugerido: 1 min. Destaca cómo combatimos las alucinaciones de revisión de código: ningún comentario de bug es válido sin un test que lo reproduzca fallando.">
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Auditoría empírica guiada por pruebas</h2>
@@ -3023,15 +3023,19 @@
         return slides[idx].dataset.title || 'slide-' + (idx + 1);
       }
 
-      let hiddenSlides = new Set();
+      // Slides marked data-hidden-default start hidden until the presenter saves a choice.
+      let hiddenSlides = new Set(
+        slides.map((_, idx) => idx).filter((idx) => slides[idx].hasAttribute('data-hidden-default')).map(slideKey)
+      );
       try {
-        const stored = JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]');
+        const raw = localStorage.getItem(HIDDEN_KEY);
+        const stored = raw === null ? null : JSON.parse(raw);
         if (Array.isArray(stored)) {
           const known = new Set(slides.map((_, idx) => slideKey(idx)));
           hiddenSlides = new Set(stored.filter((key) => known.has(key)));
         }
       } catch (e) {
-        hiddenSlides = new Set();
+        /* unreadable preference: keep the defaults */
       }
       if (hiddenSlides.size >= total) hiddenSlides.clear();
 
