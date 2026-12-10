@@ -2865,17 +2865,17 @@
       </div>
     </section>
 
-    <!-- SLIDE 15: DEMOSTRACIÓN EN VIDEO (CON MOCKS) -->
-    <section class="slide" data-section="Demostración" data-title="Demostración del Flujo con Mocks (Video)" data-notes="Tiempo sugerido: 2 min. Reproduce el video MP4 de la aplicación corriendo en modo mock (docker-compose.mock.yml). Si el archivo demo-modulo1.mp4 está en la misma carpeta se carga automático; si no, puedes seleccionarlo desde el botón.">
+    <!-- SLIDE 15: DEMOSTRACIÓN EN VIDEO (INSTALACIÓN LOCAL) -->
+    <section class="slide" data-section="Demostración" data-title="Demostración del Flujo (Video)" data-notes="Tiempo sugerido: 2 min. El video completo dura 11 min: usa los botones de los pasos para saltar a cada parte (cada uno empieza en su cortinilla). Grabado en una instalación local con el Módulo 2 real (ThesisFlow + GitLab) y la IA simulada. El video está en video/demo-flujo.mp4 junto a esta presentación; si no carga, selecciónalo con el botón.">
       <div class="slide-inner">
         <div class="slide-header" style="margin-bottom:14px;">
-          <h2>Demostración del flujo en ejecución (modo Mock)</h2>
-          <p class="lead">Recorrido de la aplicación con <code>docker-compose.mock.yml</code>: carga de documento, conversión MDX y comentarios simulados.</p>
+          <h2>Demostración del flujo en ejecución (instalación local)</h2>
+          <p class="lead">Ciclo completo de una propuesta de cambio entre tesista y asesor: plantilla institucional, revisión con comentarios, corrección desde el widget, aprobación y fusión.</p>
         </div>
         <div class="video-stage">
           <div class="video-frame" id="video-frame">
             <video id="demo-video" controls preload="metadata">
-              <source src="./demo-modulo1.mp4" type="video/mp4" />
+              <source src="./video/demo-flujo.mp4" type="video/mp4" />
             </video>
             <div class="video-placeholder" id="video-placeholder">
               <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.6" aria-hidden="true">
@@ -2883,7 +2883,7 @@
               </svg>
               <h3>Espacio reservado para video MP4</h3>
               <p style="color:var(--text-secondary); font-size:0.9rem; max-width:52ch;">
-                Coloca tu grabación como <code>demo-modulo1.mp4</code> junto a esta presentación o selecciona el archivo <code>.mp4</code> directamente desde tu equipo.
+                No se encontró <code>video/demo-flujo.mp4</code> junto a esta presentación. Selecciona el archivo <code>.mp4</code> directamente desde tu equipo.
               </p>
               <label class="btn-chip is-active" style="cursor:pointer;">
                 Cargar archivo .mp4 local
@@ -2891,9 +2891,17 @@
               </label>
             </div>
           </div>
+          <div class="video-chapters" id="video-chapters" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-chip" data-t="6">Inicio de sesión</button>
+            <button type="button" class="btn-chip" data-t="39">1 · Tesista: proyecto y propuesta</button>
+            <button type="button" class="btn-chip" data-t="294.4">2 · Asesor: revisa y comenta</button>
+            <button type="button" class="btn-chip" data-t="392.4">3 · Tesista: atiende observaciones</button>
+            <button type="button" class="btn-chip" data-t="545.8">4 · Asesor: aprueba</button>
+            <button type="button" class="btn-chip" data-t="606.7">5 · Tesista: fusiona</button>
+          </div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size: 0.875rem; color:var(--text-secondary);">
-            <span>Entorno: <code>tesishub-infra/docker-compose.mock.yml</code> (<code>mock-versioning</code> + <code>mock-ai</code> + Fake Entra ID)</span>
-            <span class="tag tag-cyan" id="video-status">Esperando demo-modulo1.mp4</span>
+            <span>Entorno: Módulo 1 + Módulo 2 real (ThesisFlow <code>content-manager</code>, procesador y GitLab) · IA simulada (<code>mock-ai</code>) · Microsoft Entra ID</span>
+            <span class="tag tag-cyan" id="video-status">Cargando video…</span>
           </div>
         </div>
       </div>
@@ -4285,8 +4293,32 @@
         videoStatus.textContent = 'Video listo';
       });
 
-      demoVideo.addEventListener('error', () => {
+      // The metadata may already be in before this script runs.
+      if (demoVideo.readyState >= 1) {
+        videoPlaceholder.classList.add('is-hidden');
+        videoStatus.textContent = 'Video listo';
+      }
+
+      // Fires on the last <source> once none of them could be loaded.
+      demoVideo.querySelector('source:last-of-type').addEventListener('error', () => {
         videoPlaceholder.classList.remove('is-hidden');
+        videoStatus.textContent = 'Video no encontrado';
+      });
+
+      // Step buttons: jump to the card that opens each part of the video.
+      document.getElementById('video-chapters').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-t]');
+        if (!btn) return;
+        demoVideo.currentTime = Number(btn.dataset.t);
+        demoVideo.play();
+      });
+      demoVideo.addEventListener('timeupdate', () => {
+        const t = demoVideo.currentTime;
+        let current = null;
+        for (const b of document.querySelectorAll('#video-chapters button')) {
+          if (t >= Number(b.dataset.t) - 0.05) current = b;
+        }
+        document.querySelectorAll('#video-chapters button').forEach((b) => b.classList.toggle('is-active', b === current));
       });
 
       videoFileInput.addEventListener('change', (e) => {
