@@ -1626,6 +1626,21 @@
     .m-hito-icon { flex-shrink: 0; margin-top: 3px; }
     .m-table td { font-size: 0.88rem; vertical-align: top; }
 
+    /* Stack slide */
+    .st-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .st-help { margin-left: auto; font-size: 0.85rem; color: var(--text-muted); }
+    .st-panel { padding: 8px 10px; }
+    .viz-art .st-perim { fill: color-mix(in srgb, var(--accent-emerald) 5%, transparent); stroke: var(--accent-emerald); stroke-width: 2; stroke-dasharray: 10 7; }
+    .st-zone { cursor: pointer; outline: none; }
+    .viz-art .st-zone-box { transition: stroke 0.2s ease, fill 0.2s ease; }
+    .viz-art .st-band .st-zone-box,
+    .st-band .st-zone-box { fill: transparent; stroke: transparent; stroke-width: 2; }
+    .st-zone:hover .st-zone-box,
+    .st-zone:focus-visible .st-zone-box { stroke: var(--accent-cyan) !important; }
+    .st-zone:focus-visible .st-zone-box { stroke-width: 2.5; }
+    .viz-art .st-hint { stroke: var(--text-muted); opacity: 0.6; transition: opacity 0.2s ease; }
+    .st-zone:hover .st-hint, .st-zone:focus-visible .st-hint { stroke: var(--accent-cyan); opacity: 1; }
+
     /* Responsive adjustments */
     @media (max-width: 960px) {
       .slide { padding: 68px 24px 80px; }
@@ -1780,7 +1795,7 @@
           <div class="panel">
             <span class="tag tag-indigo">OE 1 · Cliente SPA</span>
             <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:10px;">
-              Construir una SPA reactiva en <strong>Angular 20</strong> con gestión de estado mediante <em>Signals</em> y comunicación tipada OpenAPI.
+              Construir una SPA reactiva en <strong>Angular 22</strong> con gestión de estado mediante <em>Signals</em> y comunicación tipada OpenAPI.
             </p>
           </div>
           <div class="panel">
@@ -2330,7 +2345,7 @@
                 </div>
                 <div>
                   <h3>Módulo 1 (Plataforma)</h3>
-                  <p style="font-size:0.85rem; color:var(--text-secondary);">Angular 20 + Spring Boot + PostgreSQL. Orquesta flujos, usuarios, permisos y estados.</p>
+                  <p style="font-size:0.85rem; color:var(--text-secondary);">Angular 22 + Spring Boot + PostgreSQL. Orquesta flujos, usuarios, permisos y estados.</p>
                 </div>
               </div>
               <div class="stack-layer layer-2" data-layer="2">
@@ -2481,7 +2496,7 @@
             <g class="arch-node" data-node="frontend">
               <rect class="node-box" x="35" y="140" width="190" height="78" rx="10" fill="rgba(8,51,68,0.55)" stroke="#22d3ee" stroke-width="1.5"/>
               <text x="50" y="166" fill="#f1f5f9" font-family="Bricolage Grotesque, sans-serif" font-size="14" font-weight="600">Frontend SPA</text>
-              <text x="50" y="185" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="12">Angular 20 + Signals</text>
+              <text x="50" y="185" fill="#67e8f9" font-family="JetBrains Mono, monospace" font-size="12">Angular 22 + Signals</text>
               <text x="50" y="202" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="12">MSAL + Visor MDX</text>
             </g>
 
@@ -2568,36 +2583,18 @@
       <div class="slide-inner">
         <div class="slide-header">
           <h2>Stack técnico y soberanía de datos</h2>
-          <p class="lead">Tipado estricto desde OpenAPI, arquitectura hexagonal en Java 21 y ejecución 100% <em>on-premise</em>.</p>
         </div>
-        <div class="grid-3">
-          <div class="panel panel-accent-cyan">
-            <h3>Backend</h3>
-            <p class="mono text-cyan" style="font-size: 0.875rem; margin-bottom:12px;">tesishub-backend</p>
-            <ul class="clean-list">
-              <li><span><strong>Java 21 + Spring Boot</strong> en arquitectura hexagonal pura (dominio sin dependencias de framework).</span></li>
-              <li><span><strong>PostgreSQL + Flyway:</strong> migraciones versionadas y datos semilla reproducibles.</span></li>
-              <li><span><strong>Seguridad:</strong> validación JWT Entra ID y RBAC aplicado en servidor, no solo en rutas UI.</span></li>
-            </ul>
-          </div>
-          <div class="panel panel-accent-indigo">
-            <h3>Frontend</h3>
-            <p class="mono text-indigo" style="font-size: 0.875rem; margin-bottom:12px;">tesishub-frontend</p>
-            <ul class="clean-list">
-              <li><span><strong>Angular 20 SPA:</strong> Standalone Components, Signals reactivos y MSAL Angular para SSO.</span></li>
-              <li><span><strong>Contrato OpenAPI:</strong> tipos y clientes generados con <code>openapi-typescript</code> (cero desfase con API).</span></li>
-              <li><span><strong>Visor MDX:</strong> renderizado con <code>remark-mdx</code>, <code>KaTeX</code> y anclaje por ruta, línea, columna y cita.</span></li>
-            </ul>
-          </div>
-          <div class="panel panel-accent-emerald">
-            <h3>Soberanía de datos</h3>
-            <p class="mono text-emerald" style="font-size: 0.875rem; margin-bottom:12px;">Infraestructura UATx</p>
-            <ul class="clean-list">
-              <li><span><strong>Cero fuga a la nube:</strong> ningún borrador de tesis sale a APIs comerciales externas.</span></li>
-              <li><span><strong>IA Local:</strong> inferencia vía Ollama / vLLM dentro de la red universitaria, sin estado entre proyectos.</span></li>
-              <li><span><strong>Contenedores:</strong> despliegue reproducible con <code>tesishub-infra</code> y Docker Compose.</span></li>
-            </ul>
-          </div>
+        <div class="st-chips">
+          <span class="tag tag-cyan">Contrato único</span>
+          <span class="tag tag-indigo">Arquitectura hexagonal</span>
+          <span class="tag tag-emerald">100% on-premise</span>
+          <span class="st-help">Haz clic en cada zona para ver el detalle.</span>
+        </div>
+        <div class="panel st-panel">
+          <svg class="viz-art st-band" viewBox="0 0 1200 150" role="group" aria-label="Contrato único entre backend y frontend"><g class="st-zone" data-viz="dlg-st-contrato" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: contrato primero"><rect class="st-zone-box" x="2" y="2" width="1196" height="146" rx="16"/><text class="vz-tm vz-mono" x="26" y="30" font-size="12" letter-spacing="1.5">BACKEND · tesishub-backend</text><rect class="vz-paper" x="26" y="44" width="58" height="58" rx="12"/><image href="./iconos/java.svg" x="36.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="55.0" y="120" font-size="13" font-weight="600" text-anchor="middle">Java 21</text><rect class="vz-paper" x="122" y="44" width="58" height="58" rx="12"/><image href="./iconos/spring.svg" x="132.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="151.0" y="120" font-size="13" font-weight="600" text-anchor="middle">Spring Boot 4</text><rect class="vz-paper" x="218" y="44" width="58" height="58" rx="12"/><image href="./iconos/postgresql.svg" x="228.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="247.0" y="120" font-size="13" font-weight="600" text-anchor="middle">PostgreSQL</text><rect class="vz-paper" x="314" y="44" width="58" height="58" rx="12"/><image href="./iconos/flyway.svg" x="324.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="343.0" y="120" font-size="13" font-weight="600" text-anchor="middle">Flyway</text><text class="vz-tm vz-mono" x="1174" y="30" font-size="12" letter-spacing="1.5" text-anchor="end">FRONTEND · tesishub-frontend</text><rect class="vz-paper" x="830" y="44" width="58" height="58" rx="12"/><image href="./iconos/angular.svg" x="840.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="859.0" y="120" font-size="13" font-weight="600" text-anchor="middle">Angular 22</text><rect class="vz-paper" x="926" y="44" width="58" height="58" rx="12"/><image href="./iconos/typescript.svg" x="936.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="955.0" y="120" font-size="13" font-weight="600" text-anchor="middle">TypeScript</text><rect class="vz-paper" x="1022" y="44" width="58" height="58" rx="12"/><image href="./iconos/entra.png" x="1032.44" y="54.44" width="37.12" height="37.12"/><text class="vz-t" x="1051.0" y="120" font-size="13" font-weight="600" text-anchor="middle">MSAL</text><rect class="vz-paper" x="1118" y="44" width="58" height="58" rx="12"/><text x="1147" y="81" fill="#0f172a" font-family="Times New Roman, serif" font-size="17" font-style="italic" text-anchor="middle">K<tspan font-size="12" dy="-5">A</tspan><tspan dy="5">T</tspan><tspan dy="4">E</tspan><tspan dy="-4">X</tspan></text><text class="vz-t" x="1147" y="120" font-size="13" font-weight="600" text-anchor="middle">KaTeX</text><path class="vz-s-cyan vz-line" d="M520 74H426" marker-end="url(#vz-arr-cyan)"/><path class="vz-s-cyan vz-line" d="M680 74H806" marker-end="url(#vz-arr-cyan)"/><text class="vz-f-cyan" x="473" y="64" font-size="12" text-anchor="middle">valida</text><text class="vz-f-cyan" x="743" y="64" font-size="12" text-anchor="middle">genera tipos</text><rect class="vz-panel-strong vz-s-cyan" x="524" y="26" width="152" height="98" rx="12" stroke-width="1.6"/><image href="./iconos/openapi.svg" x="580" y="34" width="40" height="40"/><text class="vz-t vz-mono" x="600" y="94" font-size="13" font-weight="700" text-anchor="middle">openapi.yaml</text><text class="vz-tm" x="600" y="112" font-size="11" text-anchor="middle">contrato único</text><g class="st-hint" transform="translate(1168 118)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1h6v6M5 15H-1V9M15 1l-6 6M-1 15l6-6"/></g></g></svg>
+        </div>
+        <div class="panel st-panel" style="margin-top:12px;">
+          <svg class="viz-art st-perimeter" viewBox="0 0 1200 330" role="group" aria-label="Perímetro de soberanía de datos"><g class="vz-s-muted" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="62" cy="112" r="13"/><path d="M38 154c0-15 10-24 24-24s24 9 24 24"/><circle cx="122" cy="112" r="13"/><path d="M98 154c0-15 10-24 24-24s24 9 24 24"/></g><text class="vz-t2" x="92" y="180" font-size="13" text-anchor="middle">Tesistas y asesores</text><text class="vz-tm" x="92" y="197" font-size="11" text-anchor="middle">navegador o widget</text><path class="vz-s-muted vz-line" d="M160 140H232" marker-end="url(#vz-arr)"/><text class="vz-tm vz-mono" x="196" y="130" font-size="11" text-anchor="middle">HTTPS</text><rect class="st-perim" x="240" y="14" width="660" height="302" rx="22"/><g class="st-zone" data-viz="dlg-st-soberania" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: soberanía de datos"><rect class="st-zone-box vz-tint-emerald" x="256" y="24" width="214" height="40" rx="12"/><image href="./escudo_uat.svg" x="264" y="29" width="26" height="30"/><text class="vz-f-emerald" x="298" y="49" font-size="14" font-weight="700">Red UATx · on-premise</text></g><g class="st-zone" data-viz="dlg-st-visor" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: visor MDX"><rect class="st-zone-box vz-panel vz-s-indigo" x="270" y="90" width="190" height="76" rx="14" stroke-width="1.6"/><rect class="vz-paper" x="284" y="104.0" width="48" height="48" rx="10"/><image href="./iconos/angular.svg" x="292" y="112.0" width="32" height="32"/><text class="vz-t" x="344" y="126.0" font-size="14" font-weight="600">SPA Angular</text><text class="vz-t2" x="344" y="144.0" font-size="11.5">visor MDX</text><g class="st-hint" transform="translate(436 98)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1h6v6M5 15H-1V9M15 1l-6 6M-1 15l6-6"/></g></g><g class="st-zone" data-viz="dlg-st-seguridad" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: identidad y permisos"><rect class="st-zone-box vz-panel vz-s-cyan" x="494" y="90" width="200" height="76" rx="14" stroke-width="1.6"/><rect class="vz-paper" x="508" y="104.0" width="48" height="48" rx="10"/><image href="./iconos/spring.svg" x="516" y="112.0" width="32" height="32"/><text class="vz-t" x="568" y="126.0" font-size="14" font-weight="600">API Spring Boot</text><text class="vz-t2" x="568" y="144.0" font-size="11.5">hexagonal · RBAC</text><g class="st-hint" transform="translate(670 98)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1h6v6M5 15H-1V9M15 1l-6 6M-1 15l6-6"/></g></g><rect class="st-zone-box vz-panel vz-s-muted" x="724" y="90" width="160" height="76" rx="14" stroke-width="1.6"/><rect class="vz-paper" x="738" y="104.0" width="48" height="48" rx="10"/><image href="./iconos/postgresql.svg" x="746" y="112.0" width="32" height="32"/><text class="vz-t" x="798" y="126.0" font-size="14" font-weight="600">PostgreSQL</text><text class="vz-t2" x="798" y="144.0" font-size="11.5">datos y roles</text><rect class="st-zone-box vz-panel vz-s-muted" x="494" y="212" width="200" height="76" rx="14" stroke-width="1.6"/><rect class="vz-paper" x="508" y="226.0" width="48" height="48" rx="10"/><image href="./iconos/gitlab.svg" x="516" y="234.0" width="32" height="32"/><text class="vz-t" x="568" y="248.0" font-size="14" font-weight="600">Módulo 2</text><text class="vz-t2" x="568" y="266.0" font-size="11.5">versionado + MDX</text><g class="st-zone" data-viz="dlg-st-soberania" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: IA local"><rect class="st-zone-box vz-panel vz-s-emerald" x="724" y="212" width="160" height="76" rx="14" stroke-width="1.6"/><rect class="vz-paper" x="738" y="226.0" width="48" height="48" rx="10"/><image href="./iconos/ollama.svg" x="746" y="234.0" width="32" height="32"/><text class="vz-t" x="798" y="248.0" font-size="14" font-weight="600">IA local</text><text class="vz-t2" x="798" y="264" font-size="11.5">Módulo 3</text><text class="vz-tm" x="798" y="279" font-size="11">prevista</text><g class="st-hint" transform="translate(860 220)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1h6v6M5 15H-1V9M15 1l-6 6M-1 15l6-6"/></g></g><path class="vz-s-muted vz-line" d="M460 128H490" marker-end="url(#vz-arr)"/><path class="vz-s-muted vz-line" d="M694 128H720" marker-end="url(#vz-arr)"/><path class="vz-s-muted vz-line" d="M594 166V208" marker-end="url(#vz-arr)"/><path class="vz-s-emerald vz-line vz-dash" d="M660 166C660 196 700 250 720 250" marker-end="url(#vz-arr-emerald)"/><g class="st-zone" data-viz="dlg-st-seguridad" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: identidad con Entra ID"><rect class="st-zone-box vz-panel" x="952" y="40" width="226" height="104" rx="14"/><rect class="vz-paper" x="966" y="56" width="52" height="52" rx="12"/><image href="./iconos/entra.png" x="975.36" y="65.36" width="33.28" height="33.28"/><text class="vz-t" x="1032" y="78" font-size="14" font-weight="600">Entra ID</text><text class="vz-t2" x="1032" y="96" font-size="11.5">solo identidad:</text><text class="vz-t2" x="1032" y="112" font-size="11.5">inicio de sesión y JWT</text><g class="st-hint" transform="translate(1154 48)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1h6v6M5 15H-1V9M15 1l-6 6M-1 15l6-6"/></g></g><path class="vz-s-cyan vz-line vz-dash" d="M948 74H600V86" marker-end="url(#vz-arr-cyan)"/><text class="vz-f-cyan vz-mono" x="780" y="66" font-size="11" text-anchor="middle">token JWT</text><g class="st-zone" data-viz="dlg-st-soberania" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Ver detalle: sin APIs comerciales de IA"><rect class="st-zone-box vz-panel" x="952" y="186" width="226" height="118" rx="14"/><g opacity="0.55"><rect class="vz-paper" x="968" y="200" width="40" height="40" rx="12"/><image href="./iconos/openai.svg" x="975.2" y="207.2" width="25.6" height="25.6"/></g><g opacity="0.55"><rect class="vz-paper" x="1018" y="200" width="40" height="40" rx="12"/><image href="./iconos/gemini.svg" x="1025.2" y="207.2" width="25.6" height="25.6"/></g><g opacity="0.55"><rect class="vz-paper" x="1068" y="200" width="40" height="40" rx="12"/><image href="./iconos/claude.svg" x="1075.2" y="207.2" width="25.6" height="25.6"/></g><g opacity="0.55"><rect class="vz-paper" x="1118" y="200" width="40" height="40" rx="12"/><image href="./iconos/deepseek.svg" x="1125.2" y="207.2" width="25.6" height="25.6"/></g><path class="vz-s-rose" d="M964 222H1170" stroke-width="3" stroke-linecap="round"/><circle class="vz-f-rose" cx="1158" cy="204" r="11"/><path class="vz-s-on-accent" d="M1153.82 199.82l8.36 8.36M1162.18 199.82l-8.36 8.36" stroke-width="2.2" stroke-linecap="round"/><text class="vz-f-rose" x="1065" y="268" font-size="13" font-weight="700" text-anchor="middle">Sin APIs comerciales de IA</text><text class="vz-t2" x="1065" y="286" font-size="11.5" text-anchor="middle">ningún borrador sale de la red</text></g><path class="vz-s-rose vz-line vz-dash" d="M884 250H944"/><circle class="vz-f-rose" cx="916" cy="250" r="9"/><path class="vz-s-on-accent" d="M912.58 246.58l6.84 6.84M919.42 246.58l-6.84 6.84" stroke-width="2.0" stroke-linecap="round"/></svg>
         </div>
       </div>
     </section>
@@ -3302,7 +3299,7 @@
       <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
     </div>
     <div class="viz-body">
-      <svg class="viz-art" viewBox="0 0 720 300" role="img" aria-label="Pruebas por tipo al cierre del Sprint 12: Frontend (Jest) 1,948, Backend 1,759, E2E 362, Widget 167, MDX 93, Infra 8."><text class="vz-t" x="150" y="38" font-size="14" text-anchor="end">Frontend (Jest)</text><rect class="m-s-jest" x="164" y="22" width="440.0" height="24" rx="4"/><text class="vz-t vz-mono" x="614.0" y="39" font-size="14" font-weight="600">1,948</text><text class="vz-tm" x="669.5" y="39" font-size="12">44.9%</text><text class="vz-t" x="150" y="84" font-size="14" text-anchor="end">Backend</text><rect class="m-s-back" x="164" y="68" width="397.3" height="24" rx="4"/><text class="vz-t vz-mono" x="571.3" y="85" font-size="14" font-weight="600">1,759</text><text class="vz-tm" x="626.8" y="85" font-size="12">40.6%</text><text class="vz-t" x="150" y="130" font-size="14" text-anchor="end">E2E</text><rect class="m-s-e2e" x="164" y="114" width="81.8" height="24" rx="4"/><text class="vz-t vz-mono" x="255.8" y="131" font-size="14" font-weight="600">362</text><text class="vz-tm" x="292.3" y="131" font-size="12">8.3%</text><text class="vz-t" x="150" y="176" font-size="14" text-anchor="end">Widget</text><rect class="m-s-widget" x="164" y="160" width="37.7" height="24" rx="4"/><text class="vz-t vz-mono" x="211.7" y="177" font-size="14" font-weight="600">167</text><text class="vz-tm" x="248.2" y="177" font-size="12">3.9%</text><text class="vz-t" x="150" y="222" font-size="14" text-anchor="end">MDX</text><rect class="m-s-mdx" x="164" y="206" width="21.0" height="24" rx="4"/><text class="vz-t vz-mono" x="195.0" y="223" font-size="14" font-weight="600">93</text><text class="vz-tm" x="222.0" y="223" font-size="12">2.1%</text><text class="vz-t" x="150" y="268" font-size="14" text-anchor="end">Infra</text><rect class="m-s-infra" x="164" y="252" width="3.0" height="24" rx="4"/><text class="vz-t vz-mono" x="177.0" y="269" font-size="14" font-weight="600">8</text><text class="vz-tm" x="194.5" y="269" font-size="12">0.2%</text></svg>
+      <svg class="viz-art" viewBox="0 0 720 320" role="img" aria-label="Pruebas por tipo al cierre del Sprint 12: Frontend 1,948 (Jest), Backend 1,759 (JUnit 5 · Spring Boot Test), E2E 362 (Playwright), Widget 167 (cargo test · node:test), MDX 93 (node:test), Infra 8 (Playwright en el stack)."><text class="vz-t" x="190" y="32" font-size="14" font-weight="600" text-anchor="end">Frontend</text><text class="vz-tm" x="190" y="48" font-size="11" text-anchor="end">Jest</text><rect class="vz-paper" x="202" y="18" width="30" height="30" rx="7"/><image href="./iconos/jest.svg" x="207" y="23" width="20" height="20"/><rect class="m-s-jest" x="276" y="21" width="330.0" height="24" rx="4"/><text class="vz-t vz-mono" x="616.0" y="38" font-size="14" font-weight="600">1,948</text><text class="vz-tm" x="671.5" y="38" font-size="12">44.9%</text><text class="vz-t" x="190" y="82" font-size="14" font-weight="600" text-anchor="end">Backend</text><text class="vz-tm" x="190" y="98" font-size="11" text-anchor="end">JUnit 5 · Spring Boot Test</text><rect class="vz-paper" x="202" y="68" width="30" height="30" rx="7"/><image href="./iconos/junit.svg" x="207" y="73" width="20" height="20"/><rect class="vz-paper" x="236" y="68" width="30" height="30" rx="7"/><image href="./iconos/spring.svg" x="241" y="73" width="20" height="20"/><rect class="m-s-back" x="276" y="71" width="298.0" height="24" rx="4"/><text class="vz-t vz-mono" x="584.0" y="88" font-size="14" font-weight="600">1,759</text><text class="vz-tm" x="639.5" y="88" font-size="12">40.6%</text><text class="vz-t" x="190" y="132" font-size="14" font-weight="600" text-anchor="end">E2E</text><text class="vz-tm" x="190" y="148" font-size="11" text-anchor="end">Playwright</text><rect class="vz-paper" x="202" y="118" width="30" height="30" rx="7"/><image href="./iconos/playwright.svg" x="207" y="123" width="20" height="20"/><rect class="m-s-e2e" x="276" y="121" width="61.3" height="24" rx="4"/><text class="vz-t vz-mono" x="347.3" y="138" font-size="14" font-weight="600">362</text><text class="vz-tm" x="383.8" y="138" font-size="12">8.3%</text><text class="vz-t" x="190" y="182" font-size="14" font-weight="600" text-anchor="end">Widget</text><text class="vz-tm" x="190" y="198" font-size="11" text-anchor="end">cargo test · node:test</text><rect class="vz-paper" x="202" y="168" width="30" height="30" rx="7"/><image href="./iconos/rust.svg" x="207" y="173" width="20" height="20"/><rect class="vz-paper" x="236" y="168" width="30" height="30" rx="7"/><image href="./iconos/nodejs.svg" x="241" y="173" width="20" height="20"/><rect class="m-s-widget" x="276" y="171" width="28.3" height="24" rx="4"/><text class="vz-t vz-mono" x="314.3" y="188" font-size="14" font-weight="600">167</text><text class="vz-tm" x="350.8" y="188" font-size="12">3.9%</text><text class="vz-t" x="190" y="232" font-size="14" font-weight="600" text-anchor="end">MDX</text><text class="vz-tm" x="190" y="248" font-size="11" text-anchor="end">node:test</text><rect class="vz-paper" x="202" y="218" width="30" height="30" rx="7"/><image href="./iconos/nodejs.svg" x="207" y="223" width="20" height="20"/><rect class="m-s-mdx" x="276" y="221" width="15.8" height="24" rx="4"/><text class="vz-t vz-mono" x="301.8" y="238" font-size="14" font-weight="600">93</text><text class="vz-tm" x="328.8" y="238" font-size="12">2.1%</text><text class="vz-t" x="190" y="282" font-size="14" font-weight="600" text-anchor="end">Infra</text><text class="vz-tm" x="190" y="298" font-size="11" text-anchor="end">Playwright en el stack</text><rect class="vz-paper" x="202" y="268" width="30" height="30" rx="7"/><image href="./iconos/playwright.svg" x="207" y="273" width="20" height="20"/><rect class="m-s-infra" x="276" y="271" width="3.0" height="24" rx="4"/><text class="vz-t vz-mono" x="289.0" y="288" font-size="14" font-weight="600">8</text><text class="vz-tm" x="306.5" y="288" font-size="12">0.2%</text></svg>
       <p class="viz-caption">El backend y el frontend concentran el 85% de las pruebas automatizadas.</p>
     </div>
   </dialog>
@@ -3320,6 +3317,174 @@
         <tbody><tr><td>Sprints 2–3</td><td>12 / 13 PRs</td><td>636 Back · 285 Jest · 41 E2E</td><td class="m-num">962</td><td>Base del flujo Maker–Checker, Creación de espacios de trabajo, Validador seguro de ZIP, Corrección de <code>ZIP64</code> overflow y <code>CRLF</code></td></tr><tr><td>Sprints 4–6</td><td>16 / 17 PRs</td><td>799 Back · 532 Jest · 71 E2E · 49 MDX</td><td class="m-num">1,451</td><td>Propuestas de cambio, Flujo MDX canónico, Validador dedicado de MDX</td></tr><tr><td>Sprints 7–8</td><td>16 / 21 PRs</td><td>1,507 Back · 822 Jest · 106 E2E · 49 MDX · 8 Infra</td><td class="m-num">2,492</td><td>Revisión IA + asesor, Suites E2E en <code>tesishub-infra</code>, 13 bloqueantes atrapados antes del merge</td></tr><tr><td>Sprints 9–10</td><td>29 / 29 PRs</td><td>1,573 Back · 1,760 Jest · 308 E2E · 93 MDX · 8 Infra</td><td class="m-num">3,742</td><td>Navegación renovada, Visor continuo del documento, Editor Markdown cargado con <code>@defer</code>, Contraste AA</td></tr><tr><td>Sprints 11–12</td><td>14 / 18 PRs</td><td>1,759 Back · 1,948 Jest · 362 E2E · 93 MDX · 167 Widget · 8 Infra</td><td class="m-num">4,337</td><td>Hilos de conversación en línea, Identidad institucional, Widget de escritorio Tauri v2, Sincronización de preferencias (<code>/users/me/settings</code>), URLs en inglés</td></tr></tbody>
       </table>
       <p class="viz-caption">Las suites sin cambios en una etapa conservan su último valor, de modo que cada total es acumulado.</p>
+    </div>
+  </dialog>
+
+  <!-- Stack slide dialogs -->
+  <dialog class="viz-dialog" id="dlg-st-contrato" aria-labelledby="dlg-st-contrato-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Contrato único</div>
+        <h3 id="dlg-st-contrato-title">Contrato primero: openapi.yaml</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: el archivo openapi.yaml está al centro; el backend valida cada petición y respuesta de sus pruebas contra él y el frontend genera sus tipos con openapi-typescript.">
+        <rect class="vz-code" x="250" y="30" width="220" height="200" rx="10"/><text class="vz-fx-94a3b8 vz-mono" x="264" y="52" font-size="10.5">api/openapi.yaml</text><text class="vz-mono" x="264" y="76" fill="#e2e8f0" font-size="10.5" xml:space="preserve"><tspan fill="#7dd3fc">/api/v1/projects</tspan>:</text><text class="vz-mono" x="264" y="94" fill="#e2e8f0" font-size="10.5" xml:space="preserve">  <tspan fill="#7dd3fc">get</tspan>:</text><text class="vz-mono" x="264" y="112" fill="#e2e8f0" font-size="10.5" xml:space="preserve">    <tspan fill="#7dd3fc">operationId</tspan>: listProjects</text><text class="vz-mono" x="264" y="130" fill="#e2e8f0" font-size="10.5" xml:space="preserve">    <tspan fill="#7dd3fc">responses</tspan>:</text><text class="vz-mono" x="264" y="148" fill="#e2e8f0" font-size="10.5" xml:space="preserve">      <tspan fill="#86efac">'200'</tspan>:</text><text class="vz-mono" x="264" y="166" fill="#e2e8f0" font-size="10.5" xml:space="preserve">        <tspan fill="#7dd3fc">$ref</tspan>: <tspan fill="#86efac">ProjectSummary</tspan></text><text class="vz-mono" x="264" y="184" fill="#e2e8f0" font-size="10.5" xml:space="preserve"></text><text class="vz-mono" x="264" y="202" fill="#e2e8f0" font-size="10.5" xml:space="preserve"><tspan fill="#7dd3fc">Project</tspan>:</text><text class="vz-mono" x="264" y="220" fill="#e2e8f0" font-size="10.5" xml:space="preserve">  <tspan fill="#7dd3fc">required</tspan>: [id, title]</text>
+        <image href="./iconos/openapi.svg" x="438" y="38" width="24" height="24"/>
+        <rect class="vz-panel vz-s-cyan" x="14" y="44" width="200" height="172" rx="12" stroke-width="1.5"/>
+        <rect class="vz-paper" x="28" y="58" width="40" height="40" rx="12"/><image href="./iconos/spring.svg" x="35.2" y="65.2" width="25.6" height="25.6"/>
+        <text class="vz-t" x="80" y="76" font-size="13" font-weight="600">Backend</text><text class="vz-t2" x="80" y="92" font-size="11">pruebas de integración</text>
+        <rect class="vz-panel-strong" x="28" y="112" width="172" height="28" rx="6"/><text class="vz-t vz-mono" x="38" y="130" font-size="10.5">GET /projects → 200</text>
+        <circle class="vz-f-emerald" cx="40" cy="166" r="10"/><path class="vz-s-on-accent" d="M35.8 166.2l3.0 3.0 5.5 -6.0" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="vz-t2" x="58" y="163" font-size="11">petición y respuesta</text><text class="vz-t2" x="58" y="178" font-size="11">validadas contra el contrato</text>
+        <text class="vz-tm" x="28" y="204" font-size="10.5">si no coinciden, la prueba falla</text>
+        <path class="vz-s-cyan vz-line" d="M246 130H218" marker-end="url(#vz-arr-cyan)"/>
+        <path class="vz-s-cyan vz-line" d="M474 130H502" marker-end="url(#vz-arr-cyan)"/>
+        <rect class="vz-panel vz-s-indigo" x="506" y="44" width="200" height="172" rx="12" stroke-width="1.5"/>
+        <rect class="vz-paper" x="520" y="58" width="40" height="40" rx="12"/><image href="./iconos/typescript.svg" x="527.2" y="65.2" width="25.6" height="25.6"/>
+        <text class="vz-t" x="572" y="76" font-size="13" font-weight="600">Frontend</text><text class="vz-t2" x="572" y="92" font-size="11">openapi-typescript</text>
+        <rect class="vz-code" x="518" y="106" width="176" height="98" rx="10"/><text class="vz-fx-94a3b8 vz-mono" x="532" y="128" font-size="10.5">generated/openapi.ts</text><text class="vz-mono" x="532" y="152" fill="#e2e8f0" font-size="10" xml:space="preserve"><tspan fill="#f9a8d4">type</tspan> Project =</text><text class="vz-mono" x="532" y="170" fill="#e2e8f0" font-size="10" xml:space="preserve">  components[</text><text class="vz-mono" x="532" y="188" fill="#e2e8f0" font-size="10" xml:space="preserve">    <tspan fill="#86efac">'schemas'</tspan>][<tspan fill="#86efac">'Project'</tspan>]</text>
+        <rect class="vz-tint-rose" x="150" y="262" width="420" height="72" rx="14"/>
+        <circle class="vz-f-rose" cx="184" cy="298" r="14"/><path class="vz-s-on-accent" d="M178.68 292.68l10.64 10.64M189.32 292.68l-10.64 10.64" stroke-width="2.8" stroke-linecap="round"/>
+        <text class="vz-t" x="208" y="292" font-size="13.5" font-weight="600">Si alguien cambia el API sin el contrato…</text><text class="vz-t2" x="208" y="312" font-size="12">las pruebas del backend o la compilación de la SPA fallan</text><text class="vz-t2" x="208" y="326" font-size="12">antes del merge.</text>
+      </svg>
+      <p class="viz-caption">Un solo archivo define el API: el backend valida sus pruebas contra él y la SPA genera sus tipos desde él, así ninguno se desfasa.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-st-seguridad" aria-labelledby="dlg-st-seguridad-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Seguridad</div>
+        <h3 id="dlg-st-seguridad-title">Identidad y permisos</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: el usuario inicia sesión con Entra ID, la SPA envía el JWT y la API valida firma, usuario por oid, roles en la base de datos y permiso por operación, respondiendo 200 o 403.">
+        <g class="vz-s-muted" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="50" cy="96" r="14"/><path d="M24 142c0-16 11-26 26-26s26 10 26 26"/></g>
+        <text class="vz-t2" x="50" y="166" font-size="12.5" text-anchor="middle">Usuario</text>
+        <path class="vz-s-muted vz-line" d="M84 110H146" marker-end="url(#vz-arr)"/>
+        <text class="vz-tm" x="115" y="100" font-size="11" text-anchor="middle">inicia sesión</text>
+        <rect class="vz-panel" x="152" y="62" width="150" height="104" rx="12"/>
+        <rect class="vz-paper" x="166" y="76" width="44" height="44" rx="12"/><image href="./iconos/entra.png" x="173.92" y="83.92" width="28.16" height="28.16"/>
+        <text class="vz-t" x="218" y="96" font-size="13" font-weight="600">Entra ID</text><text class="vz-t2" x="218" y="112" font-size="11">SSO institucional</text><text class="vz-tm" x="166" y="150" font-size="10.5">MSAL en la SPA</text>
+        <path class="vz-s-cyan vz-line" d="M306 114H372" marker-end="url(#vz-arr-cyan)"/>
+        <rect class="vz-panel-strong vz-s-cyan" x="310" y="128" width="58" height="24" rx="6" stroke-width="1.2"/><text class="vz-f-cyan vz-mono" x="339" y="145" font-size="11" font-weight="700" text-anchor="middle">JWT</text>
+        <rect class="vz-panel vz-s-cyan" x="378" y="30" width="196" height="246" rx="14" stroke-width="1.6"/>
+        <rect class="vz-paper" x="392" y="44" width="40" height="40" rx="12"/><image href="./iconos/spring.svg" x="399.2" y="51.2" width="25.6" height="25.6"/>
+        <text class="vz-t" x="442" y="62" font-size="13" font-weight="600">API Spring Boot</text><text class="vz-t2" x="442" y="78" font-size="11">en el servidor</text>
+        <circle class="vz-f-emerald" cx="404" cy="108" r="10"/><path class="vz-s-on-accent" d="M399.8 108.2l3.0 3.0 5.5 -6.0" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="422" y="112" font-size="12">Firma, emisor y audiencia</text>
+        <circle class="vz-f-emerald" cx="404" cy="148" r="10"/><path class="vz-s-on-accent" d="M399.8 148.2l3.0 3.0 5.5 -6.0" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="422" y="152" font-size="12">Usuario por su oid</text>
+        <path class="vz-s-subtle" d="M404 118V137" stroke-width="2"/>
+        <circle class="vz-f-emerald" cx="404" cy="188" r="10"/><path class="vz-s-on-accent" d="M399.8 188.2l3.0 3.0 5.5 -6.0" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="422" y="192" font-size="12">Roles en la base de datos</text>
+        <path class="vz-s-subtle" d="M404 158V177" stroke-width="2"/>
+        <circle class="vz-f-emerald" cx="404" cy="228" r="10"/><path class="vz-s-on-accent" d="M399.8 228.2l3.0 3.0 5.5 -6.0" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><text class="vz-t2" x="422" y="232" font-size="12">Permiso por operación</text>
+        <path class="vz-s-subtle" d="M404 198V217" stroke-width="2"/>
+        <path class="vz-s-emerald vz-line" d="M578 120H624" marker-end="url(#vz-arr-emerald)"/>
+        <rect class="vz-tint-emerald" x="630" y="96" width="82" height="48" rx="10"/>
+        <circle class="vz-f-emerald" cx="648" cy="120" r="9"/><path class="vz-s-on-accent" d="M644.22 120.18l2.6999999999999997 2.6999999999999997 4.95 -5.3999999999999995" fill="none" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="vz-f-emerald" x="662" y="124" font-size="12.5" font-weight="700">200</text>
+        <path class="vz-s-rose vz-line" d="M578 212H624" marker-end="url(#vz-arr-rose)"/>
+        <rect class="vz-tint-rose" x="630" y="188" width="82" height="48" rx="10"/>
+        <circle class="vz-f-rose" cx="648" cy="212" r="9"/><path class="vz-s-on-accent" d="M644.58 208.58l6.84 6.84M651.42 208.58l-6.84 6.84" stroke-width="2.0" stroke-linecap="round"/>
+        <text class="vz-f-rose" x="662" y="216" font-size="12.5" font-weight="700">403</text>
+        <text class="vz-tm" x="671" y="160" font-size="10.5" text-anchor="middle">permitido</text>
+        <text class="vz-tm" x="671" y="252" font-size="10.5" text-anchor="middle">sin permiso</text>
+        <rect class="vz-tint-amber" x="120" y="296" width="480" height="44" rx="12"/>
+        <text class="vz-t" x="360" y="323" font-size="12.5" font-weight="600" text-anchor="middle">Ocultar un botón en la interfaz no basta: el servidor decide.</text>
+      </svg>
+      <p class="viz-caption">Entra ID solo autentica; los roles viven en la base de datos de TesisHub y el servidor los aplica en cada operación.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-st-visor" aria-labelledby="dlg-st-visor-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-indigo">Frontend</div>
+        <h3 id="dlg-st-visor-title">Visor MDX en el navegador</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: un fragmento de tesis renderizado con una fórmula y un comentario del asesor anclado a cap2.mdx, línea 42, columna 8.">
+        <rect class="vz-paper" x="20" y="18" width="470" height="324" rx="8"/>
+        <text class="vz-ink vz-display" x="44" y="54" font-size="17" font-weight="700">2.3 Modelo de difusión</text>
+        <rect class="vz-pbar" x="44" y="72" width="420" height="6" rx="2"/><rect class="vz-pbar" x="44" y="86" width="400" height="6" rx="2"/><rect class="vz-pbar" x="44" y="100" width="410" height="6" rx="2"/><rect class="vz-pbar" x="44" y="114" width="300" height="6" rx="2"/>
+        <rect x="38" y="128" width="434" height="60" rx="8" fill="rgba(99,102,241,0.08)"/>
+        <text x="255" y="167" fill="#0f172a" font-family="Cambria Math, Times New Roman, serif" font-size="26" font-style="italic" text-anchor="middle" xml:space="preserve">∂u<tspan font-style="normal"> / </tspan>∂t<tspan font-style="normal"> = </tspan>α<tspan font-style="normal"> ∇</tspan><tspan font-size="15" dy="-10" font-style="normal">2</tspan><tspan dy="10">u</tspan></text>
+        <text x="462" y="167" fill="#64748b" font-family="Cambria Math, Times New Roman, serif" font-size="15" text-anchor="end">(2.4)</text>
+        <rect class="vz-pbar" x="44" y="206" width="410" height="6" rx="2"/><rect class="vz-pbar" x="44" y="220" width="420" height="6" rx="2"/><rect class="vz-pbar" x="44" y="234" width="360" height="6" rx="2"/>
+        <rect x="40" y="246" width="250" height="18" rx="3" fill="rgba(245,158,11,0.24)"/>
+        <path d="M40 246v18" stroke="#d97706" stroke-width="3"/>
+        <rect x="46" y="252" width="236" height="6" rx="2" fill="#64748b"/>
+        <rect class="vz-pbar" x="44" y="276" width="420" height="6" rx="2"/><rect class="vz-pbar" x="44" y="290" width="380" height="6" rx="2"/><rect class="vz-pbar" x="44" y="304" width="260" height="6" rx="2"/>
+        <path class="vz-s-amber vz-line vz-dash" d="M292 255C360 255 380 214 512 214"/>
+        <rect class="vz-panel vz-s-amber" x="516" y="150" width="190" height="150" rx="12" stroke-width="1.4"/>
+        <circle class="vz-f-amber" cx="536" cy="172" r="10"/><text class="vz-on-accent" x="536" y="176" font-size="11" font-weight="700" text-anchor="middle">A</text>
+        <text class="vz-t" x="552" y="176" font-size="12" font-weight="600">Asesor</text>
+        <text class="vz-t2" x="530" y="204" font-size="12">Define α antes de</text>
+        <text class="vz-t2" x="530" y="220" font-size="12">usarla en (2.4).</text>
+        <rect class="vz-panel-strong" x="530" y="236" width="162" height="50" rx="8"/>
+        <text class="vz-tm vz-mono" x="540" y="256" font-size="10">cap2.mdx</text>
+        <text class="vz-tm vz-mono" x="540" y="274" font-size="10">línea 42 · col 8</text>
+        <rect class="vz-tint-indigo" x="516" y="30" width="190" height="100" rx="12"/>
+        <text class="vz-f-indigo" x="530" y="56" font-size="12.5" font-weight="700">Render en el navegador</text>
+        <text class="vz-t2" x="530" y="78" font-size="11.5">micromark (MDX)</text>
+        <text class="vz-t2" x="530" y="96" font-size="11.5">KaTeX para fórmulas</text>
+        <text class="vz-t2" x="530" y="114" font-size="11.5">visor continuo</text>
+      </svg>
+      <p class="viz-caption">El MDX se muestra como documento, con fórmulas KaTeX, y cada comentario se ancla a archivo, línea, columna y cita.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-st-soberania" aria-labelledby="dlg-st-soberania-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-emerald">Soberanía de datos</div>
+        <h3 id="dlg-st-soberania-title">Todo se queda en la UATx</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 360" role="img" aria-label="Diagrama: dentro de la red UATx quedan borradores, comentarios, base de datos e IA local; solo la identidad cruza a Entra ID y las APIs comerciales de IA quedan bloqueadas; QA en Azure usa datos de prueba.">
+        <rect class="st-perim" x="16" y="16" width="470" height="300" rx="22"/>
+        <image href="./escudo_uat.svg" x="34" y="28" width="28" height="32"/>
+        <text class="vz-f-emerald" x="72" y="50" font-size="15" font-weight="700">Red UATx · on-premise</text>
+        <rect class="vz-panel" x="40" y="80" width="204" height="84" rx="12"/>
+        <rect class="vz-paper" x="52" y="98" width="48" height="48" rx="12"/><image href="./iconos/gitlab.svg" x="60.64" y="106.64" width="30.72" height="30.72"/>
+        <text class="vz-t" x="112" y="120" font-size="12.5" font-weight="600">Borradores y versiones</text>
+        <rect class="vz-panel" x="262" y="80" width="204" height="84" rx="12"/>
+        <rect class="vz-paper" x="274" y="98" width="48" height="48" rx="12"/><path d="M284 112h28v16h-16l-8 6v-6h-4z" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/>
+        <text class="vz-t" x="334" y="120" font-size="12.5" font-weight="600">Comentarios e hilos</text>
+        <rect class="vz-panel" x="40" y="184" width="204" height="84" rx="12"/>
+        <rect class="vz-paper" x="52" y="202" width="48" height="48" rx="12"/><image href="./iconos/postgresql.svg" x="60.64" y="210.64" width="30.72" height="30.72"/>
+        <text class="vz-t" x="112" y="224" font-size="12.5" font-weight="600">Base de datos</text>
+        <rect class="vz-panel" x="262" y="184" width="204" height="84" rx="12"/>
+        <rect class="vz-paper" x="274" y="202" width="48" height="48" rx="12"/><image href="./iconos/ollama.svg" x="282.64" y="210.64" width="30.72" height="30.72"/>
+        <text class="vz-t" x="334" y="224" font-size="12.5" font-weight="600">IA local</text>
+        <text class="vz-t2" x="334" y="242" font-size="11">(Ollama / vLLM)</text>
+        <text class="vz-tm" x="302" y="262" font-size="10.5">prevista con el Módulo 3</text>
+        <text class="vz-t2" x="40" y="296" font-size="12">Todo el contenido de las tesis se queda aquí.</text>
+        <path class="vz-s-cyan vz-line vz-dash" d="M490 92H556" marker-start="url(#vz-arr-cyan)"/>
+        <rect class="vz-panel" x="560" y="56" width="148" height="76" rx="12"/>
+        <rect class="vz-paper" x="572" y="70" width="44" height="44" rx="12"/><image href="./iconos/entra.png" x="579.92" y="77.92" width="28.16" height="28.16"/>
+        <text class="vz-t" x="624" y="90" font-size="12.5" font-weight="600">Entra ID</text>
+        <text class="vz-t2" x="624" y="108" font-size="11">solo identidad</text>
+        <path class="vz-s-rose vz-line vz-dash" d="M490 190H556"/>
+        <circle class="vz-f-rose" cx="523" cy="190" r="11"/><path class="vz-s-on-accent" d="M518.82 185.82l8.36 8.36M527.18 185.82l-8.36 8.36" stroke-width="2.2" stroke-linecap="round"/>
+        <rect class="vz-panel" x="560" y="152" width="148" height="76" rx="12"/>
+        <g opacity="0.5"><rect class="vz-paper" x="570" y="164" width="38" height="38" rx="12"/><image href="./iconos/openai.svg" x="576.84" y="170.84" width="24.32" height="24.32"/></g>
+        <g opacity="0.5"><rect class="vz-paper" x="616" y="164" width="38" height="38" rx="12"/><image href="./iconos/gemini.svg" x="622.84" y="170.84" width="24.32" height="24.32"/></g>
+        <g opacity="0.5"><rect class="vz-paper" x="662" y="164" width="38" height="38" rx="12"/><image href="./iconos/claude.svg" x="668.84" y="170.84" width="24.32" height="24.32"/></g>
+        <path class="vz-s-rose" d="M566 184H702" stroke-width="3" stroke-linecap="round"/>
+        <text class="vz-f-rose" x="634" y="220" font-size="11.5" font-weight="700" text-anchor="middle">APIs comerciales: no</text>
+        <rect class="vz-tint-amber" x="510" y="250" width="200" height="92" rx="12"/>
+        <text class="vz-t" x="524" y="274" font-size="12.5" font-weight="600">QA en Azure</text>
+        <text class="vz-t2" x="524" y="294" font-size="11.5">datos de prueba</text>
+        <text class="vz-t2" x="524" y="312" font-size="11.5">e IA simulada; producción</text>
+        <text class="vz-t2" x="524" y="330" font-size="11.5">seguirá on-premise</text>
+      </svg>
+      <p class="viz-caption">Borradores, comentarios e IA local viven en la red de la UATx; solo la identidad cruza hacia Entra ID.</p>
     </div>
   </dialog>
 
@@ -3781,7 +3946,7 @@
           tag: 'Seguridad / SSO'
         },
         frontend: {
-          title: 'Frontend SPA (Angular 20 + Signals)',
+          title: 'Frontend SPA (Angular 22 + Signals)',
           desc: 'Interfaz en español con Standalone Components, cliente tipado OpenAPI, MSAL Angular y visor MDX (remark + KaTeX).',
           tag: 'tesishub-frontend'
         },
