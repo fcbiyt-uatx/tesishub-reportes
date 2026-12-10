@@ -1411,6 +1411,221 @@
       background: rgba(15, 23, 42, 0.32);
     }
 
+    /* Metrics slide */
+    :root {
+      --series-back: #338ced;
+      --series-jest: #e76624;
+      --series-e2e: #00a888;
+      --series-mdx: #d28e05;
+      --series-widget: #e24d8b;
+      --series-infra: #0aac23;
+    }
+
+    html[data-theme="light"] {
+      --series-back: #257de0;
+      --series-jest: #f47230;
+      --series-e2e: #00b894;
+      --series-mdx: #f2a600;
+      --series-widget: #ee7fac;
+      --series-infra: #008a17;
+    }
+
+    .m-s-back { fill: var(--series-back); background: var(--series-back); }
+    .m-s-jest { fill: var(--series-jest); background: var(--series-jest); }
+    .m-s-e2e { fill: var(--series-e2e); background: var(--series-e2e); }
+    .m-s-mdx { fill: var(--series-mdx); background: var(--series-mdx); }
+    .m-s-widget { fill: var(--series-widget); background: var(--series-widget); }
+    .m-s-infra { fill: var(--series-infra); background: var(--series-infra); }
+
+    .m-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .m-kpi {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+    }
+
+    .m-kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .m-kpi-label {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .m-kpi-art { flex-shrink: 0; }
+    .m-kpi-stack { display: block; width: 100%; height: 10px; margin-top: 10px; }
+    .m-ring-track { stroke: var(--border-subtle); }
+    .m-ring-cyan { stroke: var(--accent-cyan); }
+    .m-ring-amber { stroke: var(--accent-amber); }
+    .m-ring-indigo { stroke: var(--accent-indigo); }
+    .m-shield { fill: color-mix(in srgb, var(--accent-amber) 16%, transparent); stroke: var(--accent-amber); stroke-width: 2.4; }
+    .m-gauge-text { fill: var(--text-secondary); font-family: var(--font-mono); font-size: 11px; font-weight: 600; }
+
+    .m-chart-panel { padding: 16px 20px 14px; }
+
+    .m-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .m-chart-title { font-size: 1.05rem; }
+
+    .m-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .m-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .m-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    .m-chart { position: relative; margin-top: 4px; }
+    .m-chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .m-grid { stroke: var(--border-subtle); stroke-width: 1; }
+    .m-baseline { stroke: var(--text-muted); stroke-width: 1; opacity: 0.6; }
+    .m-axis { fill: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+    .m-xlabel { fill: var(--text-secondary); font-family: var(--font-mono); font-size: 14px; }
+    .m-total { fill: var(--text-primary); font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
+    .m-hit { fill: transparent; cursor: pointer; outline: none; }
+    .m-hit:hover, .m-hit:focus-visible { fill: color-mix(in srgb, var(--accent-cyan) 7%, transparent); }
+    .m-hit:focus-visible { stroke: var(--accent-cyan); stroke-width: 2; }
+
+    .m-tip {
+      position: absolute;
+      z-index: 5;
+      min-width: 200px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .m-tip strong { display: block; color: var(--text-primary); margin-bottom: 6px; }
+    .m-tip-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; }
+    .m-tip-row b { font-family: var(--font-mono); color: var(--text-primary); font-weight: 600; }
+
+    .m-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: 60fr repeat(5, 224fr) 20fr;
+      margin-top: 6px;
+    }
+
+    .m-timeline::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 14.33%;
+      right: 11%;
+      height: 2px;
+      background: var(--border-subtle);
+    }
+
+    .m-stop {
+      all: unset;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 0 6px 4px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .m-stop:first-child { grid-column: 2; }
+
+    .m-stop-dot {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-cyan);
+      background: var(--bg-surface);
+      color: var(--accent-cyan);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .m-stop-title { margin-top: 4px; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+    .m-stop-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .m-stop:hover .m-stop-dot, .m-stop:focus-visible .m-stop-dot { background: var(--accent-cyan); color: var(--bg-void); }
+    .m-stop:hover .m-stop-title { color: var(--accent-cyan); }
+    .m-stop:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+
+    .m-note { margin-top: 8px; font-size: 0.76rem; color: var(--text-muted); text-align: right; }
+
+    .m-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 28px;
+    }
+
+    .m-stage h4 {
+      margin: 18px 0 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .m-stage > div:last-child h4 { margin-top: 0; }
+    .m-stage-big { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
+    .m-stage-delta { margin-top: 4px; font-size: 0.95rem; color: var(--text-secondary); }
+
+    .m-breakdown, .m-hitos { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .m-breakdown li {
+      display: grid;
+      grid-template-columns: 12px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .m-breakdown .m-swatch { width: 12px; height: 12px; }
+    .m-breakdown .m-sum { padding-top: 8px; border-top: 1px solid var(--border-subtle); color: var(--text-primary); font-weight: 600; }
+    .m-num { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); text-align: right; }
+    .m-carried { margin-left: 6px; font-size: 0.75rem; color: var(--text-muted); }
+
+    .m-hitos li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .m-hito-icon { flex-shrink: 0; margin-top: 3px; }
+    .m-table td { font-size: 0.88rem; vertical-align: top; }
+
     /* Responsive adjustments */
     @media (max-width: 960px) {
       .slide { padding: 68px 24px 80px; }
@@ -2440,67 +2655,67 @@
           <h2>Avances acumulados hasta el Sprint 12</h2>
           <p class="lead"><strong>87 de 87 historias</strong> completadas en 11 sprints y <strong>98 PRs</strong> fusionados a <code>develop</code> con 100% de gates en verde.</p>
         </div>
-        <div class="grid-4" style="margin-bottom:18px;">
-          <div class="panel panel-accent-cyan">
-            <div class="mono text-cyan" style="font-size:1.95rem; font-weight:700;">87 / 87</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Historias completadas (Sprints 2–12 · 98 PRs)</div>
+        <div class="m-kpis">
+          <div class="panel panel-accent-cyan m-kpi">
+            <div>
+              <div class="m-kpi-num text-cyan">87 / 87</div>
+              <div class="m-kpi-label">historias completadas · 98 PRs</div>
+            </div>
+            <svg class="m-kpi-art" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+              <circle cx="29" cy="29" r="23" fill="none" class="m-ring-track" stroke-width="6"/>
+              <circle cx="29" cy="29" r="23" fill="none" class="m-ring-cyan" stroke-width="6"/>
+              <path d="M20 29l6 6 12-13" fill="none" class="m-ring-cyan" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <div class="panel panel-accent-emerald">
-            <div class="mono text-emerald" style="font-size:1.95rem; font-weight:700;">4,337</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">1,759 Back · 1,948 Jest · 362 E2E · 167 Widget · 93 MDX · 8 Infra</div>
+          <div class="panel panel-accent-emerald m-kpi viz-card">
+            <div style="flex:1; min-width:0;">
+              <div class="m-kpi-num text-emerald">4,337</div>
+              <div class="m-kpi-label">pruebas automatizadas</div>
+              <svg class="m-kpi-stack" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true">
+                <clipPath id="m-mini-clip"><rect width="200" height="10" rx="4"/></clipPath>
+                <g clip-path="url(#m-mini-clip)"><rect class="m-s-back" x="0.00" y="0" width="79.12" height="10"/><rect class="m-s-jest" x="81.12" y="0" width="87.83" height="10"/><rect class="m-s-e2e" x="170.95" y="0" width="14.69" height="10"/><rect class="m-s-mdx" x="187.64" y="0" width="2.29" height="10"/><rect class="m-s-widget" x="191.93" y="0" width="5.70" height="10"/><rect class="m-s-infra" x="199.63" y="0" width="1.20" height="10"/></g>
+              </svg>
+            </div>
+            <button type="button" class="viz-card-open" data-viz="dlg-m-pruebas" aria-haspopup="dialog" aria-label="Ver desglose de pruebas por tipo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
           </div>
-          <div class="panel panel-accent-amber">
-            <div class="mono text-amber" style="font-size:1.95rem; font-weight:700;">36</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Bloqueantes pre-merge atrapados empíricamente (0% falsos positivos)</div>
+          <div class="panel panel-accent-amber m-kpi">
+            <div>
+              <div class="m-kpi-num text-amber">36</div>
+              <div class="m-kpi-label">bloqueantes atrapados antes del merge · 0% falsos positivos</div>
+            </div>
+            <svg class="m-kpi-art" width="52" height="58" viewBox="0 0 52 58" aria-hidden="true">
+              <path d="M26 4l19 7v15c0 13-8 22-19 28C15 48 7 39 7 26V11z" class="m-shield"/>
+              <path d="M18 29l6 6 11-12" fill="none" class="m-ring-amber" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </div>
-          <div class="panel panel-accent-indigo">
-            <div class="mono text-indigo" style="font-size:1.95rem; font-weight:700;">746.74 kB</div>
-            <div style="font-size:0.85rem; color:var(--text-secondary); margin-top:4px;">Bundle inicial Frontend (≤ 750 kB · 0 violaciones axe)</div>
+          <div class="panel panel-accent-indigo m-kpi">
+            <div>
+              <div class="m-kpi-num text-indigo">746.74 kB</div>
+              <div class="m-kpi-label">bundle inicial · límite 750 kB · 0 violaciones axe</div>
+            </div>
+            <svg class="m-kpi-art" width="80" height="50" viewBox="0 0 80 50" aria-hidden="true">
+              <path d="M8 40A32 32 0 0 1 72 40" fill="none" class="m-ring-track" stroke-width="7" stroke-linecap="round"/>
+              <path d="M8 40A32 32 0 0 1 72.00 39.56" fill="none" class="m-ring-indigo" stroke-width="7" stroke-linecap="round"/>
+              <text x="40" y="44" text-anchor="middle" class="m-gauge-text">99.6%</text>
+            </svg>
           </div>
         </div>
-        <div class="panel" style="padding:14px 18px;">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Etapa</th>
-                <th>Historias / PRs</th>
-                <th>Pruebas al cierre</th>
-                <th>Hitos principales y defectos interceptados</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sprints 2–3</td>
-                <td>12 / 13 PRs</td>
-                <td>636 Back · 285 Jest · 41 E2E</td>
-                <td>Base Maker–Checker, creación de espacios de trabajo, validador seguro de ZIP, fix <code>ZIP64</code> overflow y <code>CRLF</code></td>
-              </tr>
-              <tr>
-                <td>Sprints 4–6</td>
-                <td>16 / 17 PRs</td>
-                <td>799 Back · 532 Jest · 71 E2E · 49 MDX</td>
-                <td>Propuestas de cambio, flujo MDX canónico y validador dedicado</td>
-              </tr>
-              <tr>
-                <td>Sprints 7–8</td>
-                <td>16 / 21 PRs</td>
-                <td>1,507 Back · 822 Jest · 106 E2E · 8 Infra</td>
-                <td>Revisión IA + asesor, suites <code>tesishub-infra</code> E2E, 13 bloqueantes atrapados</td>
-              </tr>
-              <tr>
-                <td>Sprints 9–10</td>
-                <td>29 / 29 PRs</td>
-                <td>1,573 Back · 1,760 Jest · 308 E2E · 93 MDX</td>
-                <td>Navegación, visor continuo, editor Markdown en <code>@defer</code> y contraste AA</td>
-              </tr>
-              <tr>
-                <td>Sprints 11–12</td>
-                <td>14 / 18 PRs</td>
-                <td>1,759 Back · 1,948 Jest · 362 E2E · 167 Widget</td>
-                <td>Hilos en línea, identidad institucional, Widget Tauri v2, sincronización de preferencias (<code>/users/me/settings</code>) y URLs en inglés</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="panel m-chart-panel">
+          <div class="m-chart-head">
+            <div>
+              <h3 class="m-chart-title">Pruebas acumuladas al cierre de cada etapa</h3>
+              <div class="m-legend"><span class="m-legend-item"><span class="m-swatch m-s-back"></span>Backend</span><span class="m-legend-item"><span class="m-swatch m-s-jest"></span>Frontend (Jest)</span><span class="m-legend-item"><span class="m-swatch m-s-e2e"></span>E2E</span><span class="m-legend-item"><span class="m-swatch m-s-mdx"></span>MDX</span><span class="m-legend-item"><span class="m-swatch m-s-widget"></span>Widget</span><span class="m-legend-item"><span class="m-swatch m-s-infra"></span>Infra</span></div>
+            </div>
+            <button type="button" class="btn-icon" data-viz="dlg-m-tabla" aria-haspopup="dialog">Ver tabla completa</button>
+          </div>
+          <div class="m-chart">
+            <svg class="m-chart-svg" viewBox="0 0 1200 260" role="img" aria-labelledby="m-chart-title"><title id="m-chart-title">Pruebas automatizadas acumuladas al cierre de cada etapa, apiladas por tipo: Sprints 2–3: 962; Sprints 4–6: 1,451; Sprints 7–8: 2,492; Sprints 9–10: 3,742; Sprints 11–12: 4,337.</title><defs><clipPath id="m-clip-0"><rect x="120.0" y="181.0" width="104" height="47.0" rx="4"/></clipPath><clipPath id="m-clip-1"><rect x="344.0" y="160.1" width="104" height="67.9" rx="4"/></clipPath><clipPath id="m-clip-2"><rect x="568.0" y="115.7" width="104" height="112.3" rx="4"/></clipPath><clipPath id="m-clip-3"><rect x="792.0" y="62.3" width="104" height="165.7" rx="4"/></clipPath><clipPath id="m-clip-4"><rect x="1016.0" y="37.0" width="104" height="191.0" rx="4"/></clipPath></defs><path class="m-grid" d="M60 179.3H1180"/><text class="m-axis" x="50" y="183.3" text-anchor="end">1k</text><path class="m-grid" d="M60 136.7H1180"/><text class="m-axis" x="50" y="140.7" text-anchor="end">2k</text><path class="m-grid" d="M60 94.0H1180"/><text class="m-axis" x="50" y="98.0" text-anchor="end">3k</text><path class="m-grid" d="M60 51.3H1180"/><text class="m-axis" x="50" y="55.3" text-anchor="end">4k</text><text class="m-axis" x="50" y="226" text-anchor="end">0</text><g clip-path="url(#m-clip-0)"><rect class="m-s-back" x="120.0" y="194.9" width="104" height="25.1"/><rect class="m-s-jest" x="120.0" y="182.7" width="104" height="10.2"/><rect class="m-s-e2e" x="120.0" y="181.0" width="104" height="0.8"/></g><text class="m-total" x="172.0" y="171.0" text-anchor="middle">962</text><text class="m-xlabel" x="172.0" y="246" text-anchor="middle">Sprints 2–3</text><rect class="m-hit" x="66.0" y="6" width="212.0" height="228" rx="10" data-stage="0" data-viz="dlg-m-s23" role="button" tabindex="0" aria-label="Sprints 2–3: 962 pruebas. Ver detalle"/><g clip-path="url(#m-clip-1)"><rect class="m-s-back" x="344.0" y="187.9" width="104" height="32.1"/><rect class="m-s-jest" x="344.0" y="165.2" width="104" height="20.7"/><rect class="m-s-e2e" x="344.0" y="162.2" width="104" height="1.0"/><rect class="m-s-mdx" x="344.0" y="160.1" width="104" height="0.8"/></g><text class="m-total" x="396.0" y="150.1" text-anchor="middle">1,451</text><text class="m-xlabel" x="396.0" y="246" text-anchor="middle">Sprints 4–6</text><rect class="m-hit" x="290.0" y="6" width="212.0" height="228" rx="10" data-stage="1" data-viz="dlg-m-s46" role="button" tabindex="0" aria-label="Sprints 4–6: 1,451 pruebas. Ver detalle"/><g clip-path="url(#m-clip-2)"><rect class="m-s-back" x="568.0" y="157.7" width="104" height="62.3"/><rect class="m-s-jest" x="568.0" y="122.6" width="104" height="33.1"/><rect class="m-s-e2e" x="568.0" y="118.1" width="104" height="2.5"/><rect class="m-s-mdx" x="568.0" y="116.0" width="104" height="0.8"/><rect class="m-s-infra" x="568.0" y="115.7" width="104" height="0.8"/></g><text class="m-total" x="620.0" y="105.7" text-anchor="middle">2,492</text><text class="m-xlabel" x="620.0" y="246" text-anchor="middle">Sprints 7–8</text><rect class="m-hit" x="514.0" y="6" width="212.0" height="228" rx="10" data-stage="2" data-viz="dlg-m-s78" role="button" tabindex="0" aria-label="Sprints 7–8: 2,492 pruebas. Ver detalle"/><g clip-path="url(#m-clip-3)"><rect class="m-s-back" x="792.0" y="154.9" width="104" height="65.1"/><rect class="m-s-jest" x="792.0" y="79.8" width="104" height="73.1"/><rect class="m-s-e2e" x="792.0" y="66.7" width="104" height="11.1"/><rect class="m-s-mdx" x="792.0" y="62.7" width="104" height="2.0"/><rect class="m-s-infra" x="792.0" y="62.3" width="104" height="0.8"/></g><text class="m-total" x="844.0" y="52.3" text-anchor="middle">3,742</text><text class="m-xlabel" x="844.0" y="246" text-anchor="middle">Sprints 9–10</text><rect class="m-hit" x="738.0" y="6" width="212.0" height="228" rx="10" data-stage="3" data-viz="dlg-m-s910" role="button" tabindex="0" aria-label="Sprints 9–10: 3,742 pruebas. Ver detalle"/><g clip-path="url(#m-clip-4)"><rect class="m-s-back" x="1016.0" y="146.9" width="104" height="73.1"/><rect class="m-s-jest" x="1016.0" y="63.8" width="104" height="81.1"/><rect class="m-s-e2e" x="1016.0" y="48.4" width="104" height="13.4"/><rect class="m-s-mdx" x="1016.0" y="44.4" width="104" height="2.0"/><rect class="m-s-widget" x="1016.0" y="37.3" width="104" height="5.1"/><rect class="m-s-infra" x="1016.0" y="37.0" width="104" height="0.8"/></g><text class="m-total" x="1068.0" y="27.0" text-anchor="middle">4,337</text><text class="m-xlabel" x="1068.0" y="246" text-anchor="middle">Sprints 11–12</text><rect class="m-hit" x="962.0" y="6" width="212.0" height="228" rx="10" data-stage="4" data-viz="dlg-m-s1112" role="button" tabindex="0" aria-label="Sprints 11–12: 4,337 pruebas. Ver detalle"/><path class="m-baseline" d="M60 222H1180"/></svg>
+            <div class="m-tip" id="m-tip" role="status" hidden></div>
+          </div>
+          <div class="m-timeline">
+            <button type="button" class="m-stop" data-viz="dlg-m-s23" aria-haspopup="dialog"><span class="m-stop-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 16l2 2 4-4"/></svg></span><span class="m-stop-title">Base Maker–Checker</span><span class="m-stop-sub">12 historias · 13 PRs</span></button><button type="button" class="m-stop" data-viz="dlg-m-s46" aria-haspopup="dialog"><span class="m-stop-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></span><span class="m-stop-title">Propuestas + MDX</span><span class="m-stop-sub">16 historias · 17 PRs</span></button><button type="button" class="m-stop" data-viz="dlg-m-s78" aria-haspopup="dialog"><span class="m-stop-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><rect x="15" y="4" width="6" height="6" rx="1.5"/><path d="M17 2v2M19 2v2M17 10v2M19 10v2"/></svg></span><span class="m-stop-title">Revisión IA + asesor</span><span class="m-stop-sub">16 historias · 21 PRs</span></button><button type="button" class="m-stop" data-viz="dlg-m-s910" aria-haspopup="dialog"><span class="m-stop-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h10M7 16h6"/></svg></span><span class="m-stop-title">Visor continuo</span><span class="m-stop-sub">29 historias · 29 PRs</span></button><button type="button" class="m-stop" data-viz="dlg-m-s1112" aria-haspopup="dialog"><span class="m-stop-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h12v8H8l-4 3z"/><path d="M10 16h6l4 3v-9h-2"/></svg></span><span class="m-stop-title">Hilos + widget</span><span class="m-stop-sub">14 historias · 18 PRs</span></button>
+          </div>
+          <p class="m-note">Las suites sin cambios en una etapa conservan su último valor. Haz clic en una etapa para ver sus hitos.</p>
         </div>
       </div>
     </section>
@@ -2962,6 +3177,152 @@
     </div>
   </dialog>
 
+  <!-- Metrics slide dialogs -->
+  <dialog class="viz-dialog" id="dlg-m-s23" aria-labelledby="dlg-m-s23-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 2–3</div>
+        <h3 id="dlg-m-s23-title">Base Maker–Checker</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <div class="m-stage">
+        <div class="m-stage-side">
+          <div class="m-stage-big"><span class="text-cyan">12</span> historias · <span class="text-cyan">13</span> PRs</div>
+          <div class="m-stage-delta">+962 pruebas en la etapa</div>
+          <h4>Pruebas al cierre</h4>
+          <ul class="m-breakdown"><li><span class="m-swatch m-s-back"></span><span>Backend</span><span class="m-num">636</span></li><li><span class="m-swatch m-s-jest"></span><span>Frontend (Jest)</span><span class="m-num">285</span></li><li><span class="m-swatch m-s-e2e"></span><span>E2E</span><span class="m-num">41</span></li><li class="m-sum"><span></span><span>Total</span><span class="m-num">962</span></li></ul>
+        </div>
+        <div>
+          <h4>Hitos y defectos atrapados</h4>
+          <ul class="m-hitos"><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Base del flujo Maker–Checker</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Creación de espacios de trabajo</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Validador seguro de ZIP</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Corrección de <code>ZIP64</code> overflow y <code>CRLF</code></span></li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-s46" aria-labelledby="dlg-m-s46-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 4–6</div>
+        <h3 id="dlg-m-s46-title">Propuestas + MDX</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <div class="m-stage">
+        <div class="m-stage-side">
+          <div class="m-stage-big"><span class="text-cyan">16</span> historias · <span class="text-cyan">17</span> PRs</div>
+          <div class="m-stage-delta">+489 pruebas en la etapa</div>
+          <h4>Pruebas al cierre</h4>
+          <ul class="m-breakdown"><li><span class="m-swatch m-s-back"></span><span>Backend</span><span class="m-num">799</span></li><li><span class="m-swatch m-s-jest"></span><span>Frontend (Jest)</span><span class="m-num">532</span></li><li><span class="m-swatch m-s-e2e"></span><span>E2E</span><span class="m-num">71</span></li><li><span class="m-swatch m-s-mdx"></span><span>MDX</span><span class="m-num">49</span></li><li class="m-sum"><span></span><span>Total</span><span class="m-num">1,451</span></li></ul>
+        </div>
+        <div>
+          <h4>Hitos y defectos atrapados</h4>
+          <ul class="m-hitos"><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Propuestas de cambio</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Flujo MDX canónico</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Validador dedicado de MDX</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-s78" aria-labelledby="dlg-m-s78-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 7–8</div>
+        <h3 id="dlg-m-s78-title">Revisión IA + asesor</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <div class="m-stage">
+        <div class="m-stage-side">
+          <div class="m-stage-big"><span class="text-cyan">16</span> historias · <span class="text-cyan">21</span> PRs</div>
+          <div class="m-stage-delta">+1,041 pruebas en la etapa</div>
+          <h4>Pruebas al cierre</h4>
+          <ul class="m-breakdown"><li><span class="m-swatch m-s-back"></span><span>Backend</span><span class="m-num">1,507</span></li><li><span class="m-swatch m-s-jest"></span><span>Frontend (Jest)</span><span class="m-num">822</span></li><li><span class="m-swatch m-s-e2e"></span><span>E2E</span><span class="m-num">106</span></li><li><span class="m-swatch m-s-mdx"></span><span>MDX <span class="m-carried">sin cambios</span></span><span class="m-num">49</span></li><li><span class="m-swatch m-s-infra"></span><span>Infra</span><span class="m-num">8</span></li><li class="m-sum"><span></span><span>Total</span><span class="m-num">2,492</span></li></ul>
+        </div>
+        <div>
+          <h4>Hitos y defectos atrapados</h4>
+          <ul class="m-hitos"><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Revisión IA + asesor</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Suites E2E en <code>tesishub-infra</code></span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>13 bloqueantes atrapados antes del merge</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-s910" aria-labelledby="dlg-m-s910-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 9–10</div>
+        <h3 id="dlg-m-s910-title">Visor continuo</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <div class="m-stage">
+        <div class="m-stage-side">
+          <div class="m-stage-big"><span class="text-cyan">29</span> historias · <span class="text-cyan">29</span> PRs</div>
+          <div class="m-stage-delta">+1,250 pruebas en la etapa</div>
+          <h4>Pruebas al cierre</h4>
+          <ul class="m-breakdown"><li><span class="m-swatch m-s-back"></span><span>Backend</span><span class="m-num">1,573</span></li><li><span class="m-swatch m-s-jest"></span><span>Frontend (Jest)</span><span class="m-num">1,760</span></li><li><span class="m-swatch m-s-e2e"></span><span>E2E</span><span class="m-num">308</span></li><li><span class="m-swatch m-s-mdx"></span><span>MDX</span><span class="m-num">93</span></li><li><span class="m-swatch m-s-infra"></span><span>Infra <span class="m-carried">sin cambios</span></span><span class="m-num">8</span></li><li class="m-sum"><span></span><span>Total</span><span class="m-num">3,742</span></li></ul>
+        </div>
+        <div>
+          <h4>Hitos y defectos atrapados</h4>
+          <ul class="m-hitos"><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Navegación renovada</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Visor continuo del documento</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Editor Markdown cargado con <code>@defer</code></span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Contraste AA</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-s1112" aria-labelledby="dlg-m-s1112-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 11–12</div>
+        <h3 id="dlg-m-s1112-title">Hilos + widget</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <div class="m-stage">
+        <div class="m-stage-side">
+          <div class="m-stage-big"><span class="text-cyan">14</span> historias · <span class="text-cyan">18</span> PRs</div>
+          <div class="m-stage-delta">+595 pruebas en la etapa</div>
+          <h4>Pruebas al cierre</h4>
+          <ul class="m-breakdown"><li><span class="m-swatch m-s-back"></span><span>Backend</span><span class="m-num">1,759</span></li><li><span class="m-swatch m-s-jest"></span><span>Frontend (Jest)</span><span class="m-num">1,948</span></li><li><span class="m-swatch m-s-e2e"></span><span>E2E</span><span class="m-num">362</span></li><li><span class="m-swatch m-s-mdx"></span><span>MDX <span class="m-carried">sin cambios</span></span><span class="m-num">93</span></li><li><span class="m-swatch m-s-widget"></span><span>Widget</span><span class="m-num">167</span></li><li><span class="m-swatch m-s-infra"></span><span>Infra <span class="m-carried">sin cambios</span></span><span class="m-num">8</span></li><li class="m-sum"><span></span><span>Total</span><span class="m-num">4,337</span></li></ul>
+        </div>
+        <div>
+          <h4>Hitos y defectos atrapados</h4>
+          <ul class="m-hitos"><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Hilos de conversación en línea</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Identidad institucional</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Widget de escritorio Tauri v2</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>Sincronización de preferencias (<code>/users/me/settings</code>)</span></li><li><span class="m-hito-icon text-emerald"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>URLs en inglés</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-pruebas" aria-labelledby="dlg-m-pruebas-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-emerald">4,337 pruebas</div>
+        <h3 id="dlg-m-pruebas-title">Pruebas por tipo al cierre del Sprint 12</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <svg class="viz-art" viewBox="0 0 720 300" role="img" aria-label="Pruebas por tipo al cierre del Sprint 12: Frontend (Jest) 1,948, Backend 1,759, E2E 362, Widget 167, MDX 93, Infra 8."><text class="vz-t" x="150" y="38" font-size="14" text-anchor="end">Frontend (Jest)</text><rect class="m-s-jest" x="164" y="22" width="440.0" height="24" rx="4"/><text class="vz-t vz-mono" x="614.0" y="39" font-size="14" font-weight="600">1,948</text><text class="vz-tm" x="669.5" y="39" font-size="12">44.9%</text><text class="vz-t" x="150" y="84" font-size="14" text-anchor="end">Backend</text><rect class="m-s-back" x="164" y="68" width="397.3" height="24" rx="4"/><text class="vz-t vz-mono" x="571.3" y="85" font-size="14" font-weight="600">1,759</text><text class="vz-tm" x="626.8" y="85" font-size="12">40.6%</text><text class="vz-t" x="150" y="130" font-size="14" text-anchor="end">E2E</text><rect class="m-s-e2e" x="164" y="114" width="81.8" height="24" rx="4"/><text class="vz-t vz-mono" x="255.8" y="131" font-size="14" font-weight="600">362</text><text class="vz-tm" x="292.3" y="131" font-size="12">8.3%</text><text class="vz-t" x="150" y="176" font-size="14" text-anchor="end">Widget</text><rect class="m-s-widget" x="164" y="160" width="37.7" height="24" rx="4"/><text class="vz-t vz-mono" x="211.7" y="177" font-size="14" font-weight="600">167</text><text class="vz-tm" x="248.2" y="177" font-size="12">3.9%</text><text class="vz-t" x="150" y="222" font-size="14" text-anchor="end">MDX</text><rect class="m-s-mdx" x="164" y="206" width="21.0" height="24" rx="4"/><text class="vz-t vz-mono" x="195.0" y="223" font-size="14" font-weight="600">93</text><text class="vz-tm" x="222.0" y="223" font-size="12">2.1%</text><text class="vz-t" x="150" y="268" font-size="14" text-anchor="end">Infra</text><rect class="m-s-infra" x="164" y="252" width="3.0" height="24" rx="4"/><text class="vz-t vz-mono" x="177.0" y="269" font-size="14" font-weight="600">8</text><text class="vz-tm" x="194.5" y="269" font-size="12">0.2%</text></svg>
+      <p class="viz-caption">El backend y el frontend concentran el 85% de las pruebas automatizadas.</p>
+    </div>
+  </dialog>
+  <dialog class="viz-dialog" id="dlg-m-tabla" aria-labelledby="dlg-m-tabla-title" closedby="any">
+    <div class="viz-head">
+      <div>
+        <div class="viz-kicker text-cyan">Sprints 2–12</div>
+        <h3 id="dlg-m-tabla-title">Avances por etapa</h3>
+      </div>
+      <button class="btn-icon viz-close" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="viz-body">
+      <table class="data-table m-table">
+        <thead><tr><th>Etapa</th><th>Historias / PRs</th><th>Pruebas al cierre</th><th>Total</th><th>Hitos principales y defectos atrapados</th></tr></thead>
+        <tbody><tr><td>Sprints 2–3</td><td>12 / 13 PRs</td><td>636 Back · 285 Jest · 41 E2E</td><td class="m-num">962</td><td>Base del flujo Maker–Checker, Creación de espacios de trabajo, Validador seguro de ZIP, Corrección de <code>ZIP64</code> overflow y <code>CRLF</code></td></tr><tr><td>Sprints 4–6</td><td>16 / 17 PRs</td><td>799 Back · 532 Jest · 71 E2E · 49 MDX</td><td class="m-num">1,451</td><td>Propuestas de cambio, Flujo MDX canónico, Validador dedicado de MDX</td></tr><tr><td>Sprints 7–8</td><td>16 / 21 PRs</td><td>1,507 Back · 822 Jest · 106 E2E · 49 MDX · 8 Infra</td><td class="m-num">2,492</td><td>Revisión IA + asesor, Suites E2E en <code>tesishub-infra</code>, 13 bloqueantes atrapados antes del merge</td></tr><tr><td>Sprints 9–10</td><td>29 / 29 PRs</td><td>1,573 Back · 1,760 Jest · 308 E2E · 93 MDX · 8 Infra</td><td class="m-num">3,742</td><td>Navegación renovada, Visor continuo del documento, Editor Markdown cargado con <code>@defer</code>, Contraste AA</td></tr><tr><td>Sprints 11–12</td><td>14 / 18 PRs</td><td>1,759 Back · 1,948 Jest · 362 E2E · 93 MDX · 167 Widget · 8 Infra</td><td class="m-num">4,337</td><td>Hilos de conversación en línea, Identidad institucional, Widget de escritorio Tauri v2, Sincronización de preferencias (<code>/users/me/settings</code>), URLs en inglés</td></tr></tbody>
+      </table>
+      <p class="viz-caption">Las suites sin cambios en una etapa conservan su último valor, de modo que cada total es acumulado.</p>
+    </div>
+  </dialog>
+
   <div class="overview-overlay" id="overview-overlay" aria-label="Vista general de diapositivas">
     <div class="overview-head">
       <h2 id="overview-title">Mapa de la presentación</h2>
@@ -3221,6 +3582,44 @@
         dialog.addEventListener('click', (e) => {
           if (e.target === dialog) dialog.close();
         });
+      });
+
+      document.querySelectorAll('[data-viz][role="button"]').forEach((trigger) => {
+        trigger.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            trigger.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+          }
+        });
+      });
+
+      /* Metrics slide: per-stage tooltip */
+      const metricsData = [{"label": "Sprints 2–3", "total": 962, "stories": 12, "prs": 13, "tests": [["Backend", "back", 636], ["Frontend (Jest)", "jest", 285], ["E2E", "e2e", 41]]}, {"label": "Sprints 4–6", "total": 1451, "stories": 16, "prs": 17, "tests": [["Backend", "back", 799], ["Frontend (Jest)", "jest", 532], ["E2E", "e2e", 71], ["MDX", "mdx", 49]]}, {"label": "Sprints 7–8", "total": 2492, "stories": 16, "prs": 21, "tests": [["Backend", "back", 1507], ["Frontend (Jest)", "jest", 822], ["E2E", "e2e", 106], ["MDX", "mdx", 49], ["Infra", "infra", 8]]}, {"label": "Sprints 9–10", "total": 3742, "stories": 29, "prs": 29, "tests": [["Backend", "back", 1573], ["Frontend (Jest)", "jest", 1760], ["E2E", "e2e", 308], ["MDX", "mdx", 93], ["Infra", "infra", 8]]}, {"label": "Sprints 11–12", "total": 4337, "stories": 14, "prs": 18, "tests": [["Backend", "back", 1759], ["Frontend (Jest)", "jest", 1948], ["E2E", "e2e", 362], ["MDX", "mdx", 93], ["Widget", "widget", 167], ["Infra", "infra", 8]]}];
+      const metricsTip = document.getElementById('m-tip');
+      const fmtNum = (n) => n.toLocaleString('en-US');
+      function showMetricsTip(hit) {
+        const d = metricsData[Number(hit.dataset.stage)];
+        metricsTip.innerHTML =
+          `<strong>${d.label} · ${fmtNum(d.total)} pruebas</strong>` +
+          d.tests
+            .slice()
+            .reverse()
+            .map(([name, key, v]) => `<div class="m-tip-row"><span class="m-swatch m-s-${key}"></span><span>${name}</span><b>${fmtNum(v)}</b></div>`)
+            .join('') +
+          `<div style="margin-top:6px;">${d.stories} historias · ${d.prs} PRs</div>`;
+        metricsTip.hidden = false;
+        const box = hit.getBoundingClientRect();
+        const host = metricsTip.parentElement.getBoundingClientRect();
+        const left = box.right - host.left + 8;
+        metricsTip.style.top = '0px';
+        metricsTip.style.left = (left + metricsTip.offsetWidth > host.width ? box.left - host.left - metricsTip.offsetWidth - 8 : left) + 'px';
+      }
+      document.querySelectorAll('.m-hit').forEach((hit) => {
+        hit.addEventListener('mouseenter', () => showMetricsTip(hit));
+        hit.addEventListener('focus', () => showMetricsTip(hit));
+        hit.addEventListener('mouseleave', () => (metricsTip.hidden = true));
+        hit.addEventListener('blur', () => (metricsTip.hidden = true));
+        hit.addEventListener('click', () => (metricsTip.hidden = true));
       });
 
       document.addEventListener('keydown', (e) => {
